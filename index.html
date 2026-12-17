@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a1713">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Phá án">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <title>Hồ sơ phá án</title>
-<meta name="claude:search" content="Game trinh thám phá án bằng tiếng Việt dạng app điện thoại, gồm chín vụ án ở nhiều thời đại và vùng đất: Paris 1925, chuyến tàu xuyên Đông Dương 1936, Cairo 1952, New York 1987, Hokkaido 1994, Seoul 2025, Đà Lạt 2026, Neo Sài Gòn 2077 và sao Hỏa 2210. Người chơi chọn hồ sơ trên dòng thời gian, khám xét tranh vẽ từng phòng, thẩm vấn nghi phạm kiểu visual novel, đưa bằng chứng phản bác lời khai, nối polaroid bằng chỉ đỏ rồi buộc tội trước hạn chót. Giống Ace Attorney, Criminal Case hay Clue.">
+<meta name="claude:search" content="Game trinh thám phá án bằng tiếng Việt dạng app điện thoại, gồm nhiều vụ án ở các thời đại và vùng đất khác nhau: Đà Lạt hiện tại, chuyến tàu xuyên Đông Dương năm 1936, lữ quán tuyết ở Hokkaido năm 1994 và Neo Sài Gòn năm 2077. Người chơi chọn hồ sơ trên dòng thời gian, khám xét tranh vẽ từng phòng, thẩm vấn nghi phạm kiểu visual novel, đưa bằng chứng phản bác lời khai, nối polaroid bằng chỉ đỏ rồi buộc tội trước hạn chót. Giống Ace Attorney, Criminal Case hay Clue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Roboto+Mono:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
@@ -52,6 +52,68 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .case .mt{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}
 .case .mt b{color:var(--red);font-size:18px;letter-spacing:2px}
 .case .go{background:var(--red);color:#fff;padding:6px 14px;border-radius:99px;font-weight:600;font-size:14px}
+</style>
+<style>
+.vp{position:relative;overflow:hidden;touch-action:pan-y;background:#000}
+.vp svg.art{display:block;width:100%;height:auto;animation:sway 1.5s ease-in-out infinite;transform-origin:50% 100%}
+.vp svg.tr{animation:inr .35s ease-out,sway 1.5s ease-in-out .35s infinite}.vp svg.tl{animation:inl .35s ease-out,sway 1.5s ease-in-out .35s infinite}
+@keyframes sway{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(.6px) rotate(.25deg)}75%{transform:translateY(-.4px) rotate(-.25deg)}}
+@keyframes inr{from{transform:translateX(30%);opacity:0}}@keyframes inl{from{transform:translateX(-30%);opacity:0}}
+.scroll{animation:scr 3.2s linear infinite;transform-box:fill-box}@keyframes scr{to{transform:translateX(-50%)}}
+.swing{transform-origin:180px 0;animation:swing 2.6s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.flick{animation:flick .18s steps(2) infinite alternate}@keyframes flick{to{opacity:.78}}
+.vp .flash{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 40%,rgba(255,240,200,.16) 50%,transparent 60%);background-size:300% 100%;animation:pass 7s linear infinite}
+@keyframes pass{0%,70%{background-position:150% 0}100%{background-position:-50% 0}}
+.vp .nav{position:absolute;top:auto;bottom:22px;width:38px;height:44px;min-height:0;padding:0;border-radius:12px;background:rgba(5,12,10,.55);border:1px solid rgba(255,216,154,.35);color:#ffd89a;font:700 26px/1 serif}
+.vp .nav.l{left:6px}.vp .nav.r{right:6px}
+.vp .nav i{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#ffd89a;box-shadow:0 0 8px #ffd89a}
+.vdots{position:absolute;bottom:8px;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none}
+.vdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}.vdots i.on{background:#ffd89a;width:18px;border-radius:9px}
+.hs.gold .ring{stroke:#fff3c0;fill:rgba(255,243,192,.2)}
+.lens{position:relative;border-radius:14px;overflow:hidden;background:#0d0a08;margin-bottom:12px;--x:50%;--y:45%}
+.lens svg{display:block;width:100%;height:auto}
+.lens .beam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),transparent 70px,rgba(0,0,0,.82) 150px)}
+.maya{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.mav{width:52px;height:52px;border-radius:50%;overflow:hidden;background:#1f3a5a;border:2px solid #ffd89a;flex:none;display:block}.mav svg{width:100%;height:100%;display:block}
+.mayab{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:14px;background:#13243a;border-color:#2f4a6a;padding:10px 12px}
+.mayab small{display:block;color:var(--mute);font-size:13px}
+.plate .me{background:rgba(10,23,19,.9);border:1px solid #2e4f45;border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:15px;color:#d5ded9}.plate .me b{color:var(--warm)}
+.vn .who svg{animation:breathe 4s ease-in-out infinite}@keyframes breathe{50%{transform:translateY(2px)}}
+.vn .who .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.vn .who.talk .mth{transform-box:fill-box;transform-origin:center;animation:talk .16s infinite alternate}@keyframes talk{to{transform:scaleY(2.4)}}
+.vn .who .brw{transform-box:fill-box;transition:transform .2s}
+.vn .who.shock .brw{transform:translateY(-5px)}.vn .who.shock .eye{animation:none;transform:scale(1.35)}.vn .who.shock svg{animation:shk .4s 2}
+.verdict{background:#f6efdc;border:2px solid #1b1914;padding:10px 12px;margin:10px 0;font:14px/1.45 "Be Vietnam Pro",sans-serif}
+.verdict .mono{display:block;margin-bottom:6px;color:#8e1f27}.verdict p{margin:4px 0}
+.verdict i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;color:#fff;font-size:12px;margin-right:4px}.verdict i.ok{background:#2f7a4a}.verdict i.no{background:#a8262f}
+.verdict ul{margin:4px 0;padding-left:18px}.verdict li span{margin-left:6px;font-size:12px;padding:1px 6px;border-radius:4px;background:#ddd2b8}.verdict li span.k{background:#2f7a4a;color:#fff}
+.verdict .rule{font-size:13px;color:#5a5446;border-top:1px dashed #b9a985;padding-top:6px}
+.warnm{background:#13243a;border-left:4px solid #ffd89a;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:14px}
+.hgc{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}.hgc svg{width:40px;height:30px;border-radius:6px}.hgc b{color:var(--warm)}
+.case .st.new{background:#ffd89a;color:#1d1a16}
+</style>
+<style>
+.chap{margin-top:22px}.chap .ch{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.chap .ch .mono{color:var(--red)}.chap .ch h2{font-size:22px!important;margin:0!important}
+.chap.locked .ch{opacity:.55}
+.jr{position:relative;padding:8px 0 0 26px}
+.jr::before{content:"";position:absolute;left:9px;top:14px;bottom:20px;border-left:2px dashed #3d5d53}
+.node{position:relative;display:block;width:100%;text-align:left;margin:10px 0;padding:0;border-radius:14px;border:1px solid var(--line);background:#0f201b;overflow:hidden;color:var(--ink);min-height:0}
+.node .pinj{position:absolute;left:-24px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid #3d5d53}
+.node{overflow:visible}.node .nt{padding:0 0 12px;border-radius:14px;overflow:hidden}
+.node .thumb svg{display:block;width:100%;height:auto;max-height:130px;object-fit:cover}
+.node .mono{display:block;padding:10px 14px 0;color:var(--warm)}
+.node h3{font:800 20px/1.15 "Playfair Display",serif;padding:2px 14px 6px;color:#fff}
+.node .tag{display:inline-block;margin:0 14px;font-size:13px;color:var(--mute);background:#132a23;border-radius:99px;padding:3px 10px}
+.node .tag.go{background:var(--red);color:#fff;font-weight:600}
+.node .stars{display:inline-block;margin:0 14px;color:var(--red);font-size:18px;letter-spacing:2px}
+.node.main{border-color:#6b4a2a;background:linear-gradient(#1a1610,#0f201b)}.node.main .pinj{border-color:var(--red);background:var(--red);width:16px;height:16px;left:-25px}
+.node.soon,.node.lock{opacity:.6}.node.soon .nt{padding-top:4px}
+button.node .pinj{border-color:var(--warm);background:var(--warm)}
+.arch{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}.arch summary{min-height:44px;display:flex;align-items:center;color:var(--mute);cursor:pointer}
+.arch .case{margin-top:12px}
+.tutr{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.tutr>b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--warm);color:var(--pink);display:grid;place-items:center;font-size:14px}
+.tutr h3{font:600 16px "Be Vietnam Pro",sans-serif;margin:0 0 2px;color:#fff}.tutr p{margin:0;font-size:14px;color:#c6d3cd}
 </style>
 </head>
 <body>
@@ -99,11 +161,12 @@ nav.tabs{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));ba
 <div class="app" id="app">
 <header class="bar">
   <button class="ico" id="back" type="button" aria-label="Về thư viện hồ sơ" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <div class="ttl"><span class="mono" id="tag">THƯ VIỆN HỒ SƠ</span><h1 id="ttl">Hồ sơ phá án</h1></div>
+  <div class="ttl"><span class="mono" id="tag">HỒ SƠ PHÁ ÁN</span><h1 id="ttl">Nathan Cole</h1></div>
   <div class="watch" id="watch">
     <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" fill="none" stroke="#24413a" stroke-width="4"/><circle id="ring" cx="21" cy="21" r="17" fill="none" stroke="#c8323c" stroke-width="4" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg>
     <div><b id="now">00:40</b><small>hạn 06:00</small></div>
   </div>
+  <button class="ico" id="mute" type="button" aria-label="Tắt âm thanh"></button>
   <button class="ico" id="restart" type="button" aria-label="Chơi lại từ đầu"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </header>
 
@@ -612,6 +675,94 @@ leaf:'<rect width="80" height="60" fill="#d6dde0"/>'+[0,1,2].map(i=>`<path d="M$
 orb:'<rect width="80" height="60" fill="#0b2a3a"/><circle cx="40" cy="30" r="16" fill="none" stroke="#3fd0e0" stroke-width="3"/><circle cx="40" cy="30" r="6" fill="#3fd0e0"/><text x="40" y="56" font-size="7" text-anchor="middle" fill="#ff5050" font-family="monospace">03:38 ?</text>',
 helmet:'<rect width="80" height="60" fill="#14181c"/><path d="M18 40c0-16 10-24 22-24s22 8 22 24z" fill="#ffd83a"/><rect x="14" y="40" width="52" height="6" fill="#c8a020"/><circle cx="40" cy="22" r="4" fill="#ff3040"/>'
 });
+
+/* ---------- first-person views (360x300, layered) ---------- */
+const W3=(c='#4a2f1c')=>`<rect width="360" height="300" fill="${c}"/><path d="M0 0h360v22c-120 14-240 14-360 0z" fill="#22150c"/><g stroke="#b08a4a" stroke-opacity=".28">${range(10,i=>`<line x1="${18+i*36}" x2="${18+i*36}" y1="24" y2="214"/>`)}</g><rect y="132" width="360" height="3" fill="#b08a4a" opacity=".45"/>`;
+const F3=(c='#2a1a10')=>`<rect y="214" width="360" height="86" fill="${c}"/><g stroke="#000" stroke-opacity=".3">${range(5,i=>`<line x1="0" x2="360" y1="${230+i*16}" y2="${230+i*16}"/>`)}</g><rect y="210" width="360" height="6" fill="#120c08"/>`;
+let CLIP=0;
+const mwin=(x,y,w,h)=>{const id='mw'+(CLIP++);return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#sky)"/>${range(6,i=>`<circle cx="${x+10+i*w/6}" cy="${y+10+(i%3)*9}" r="1" fill="#fff" opacity=".7"/>`)}<circle cx="${x+w*.75}" cy="${y+h*.25}" r="8" fill="#e8efe9" opacity=".85"/><g class="scroll">${[0,1].map(k=>`<path d="M${x+k*w} ${y+h*.72}l${w*.2} ${-h*.22}l${w*.15} ${h*.1}l${w*.25} ${-h*.28}l${w*.2} ${h*.2}l${w*.2} ${h*.05}V${y+h}H${x+k*w}z" fill="#0a1512"/>${range(3,i=>`<rect x="${x+k*w+i*w/3+10}" y="${y+h*.42}" width="3" height="${h*.58}" fill="#050a08"/>`)}`).join('')}</g></g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="#b08a4a" stroke-width="6"/>`};
+const hand=()=>`${glow(292,236,95)}<path d="M292 206v8" stroke="#3a2a1a" stroke-width="2"/><rect x="278" y="214" width="28" height="38" rx="5" fill="#ffd89a"/><path d="M278 214h28M278 252h28" stroke="#3a2a1a" stroke-width="4"/><path d="M286 220v26M298 220v26" stroke="#c9a05a" stroke-width="1.5"/><path d="M360 300V236c-18-18-40-30-58-36l-14 14c16 14 36 44 46 86z" fill="#2b2b33"/><path d="M300 200c4-8 14-10 20-4l-4 14c-6 4-14 2-16-4z" fill="#e3c9a8"/><ellipse cx="292" cy="203" rx="10" ry="7" fill="#e3c9a8"/>`;
+const big=(x,y,s,inner)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+
+const VIEWS={
+cabin:[
+ {n:'Bàn & cửa sổ',l:[[.2,()=>`${W3()}${mwin(110,40,140,96)}<rect x="94" y="30" width="172" height="6" fill="#b08a4a"/><path d="M98 34h20v110c-8 8-14 8-20 0z" fill="#6b1f24"/><path d="M242 34h20v110c-6 8-12 8-20 0z" fill="#6b1f24"/>`],
+  [.6,()=>`${F3()}${glow(60,80,70)}<rect x="54" y="74" width="12" height="16" rx="2" fill="#ffd89a"/><rect x="0" y="150" width="70" height="26" fill="#2f4a3a"/><rect x="0" y="176" width="70" height="38" fill="#3b2a1e"/><rect x="110" y="160" width="140" height="10" fill="#5a3a22"/><rect x="176" y="170" width="8" height="44" fill="#3b2a1e"/><path d="M206 160v-26h6v-10h4v10h6v26z" fill="#4a2a12"/><rect x="207" y="140" width="14" height="8" fill="#e9c98a"/><path d="M158 140c0 12 18 12 18 0z" fill="#c98a4a" opacity=".9"/><path d="M167 150v6M161 158h12" stroke="#e8efe9" stroke-width="1.6"/>`],
+  [1,hand]]},
+ {n:'Giường',l:[[.2,()=>`${W3()}<rect x="20" y="70" width="320" height="22" fill="#2f4a3a"/><rect x="20" y="92" width="320" height="6" fill="#3b2a1e"/><ellipse cx="300" cy="70" rx="24" ry="6" fill="#efe6d2"/>`],
+  [.6,()=>`${F3()}<rect x="20" y="150" width="320" height="30" fill="#2f4a3a"/><rect x="20" y="180" width="320" height="30" fill="#3b2a1e"/><ellipse cx="60" cy="150" rx="26" ry="8" fill="#efe6d2"/><path d="M90 158c20-8 60-8 90-2l40-6 10 6-30 8c16 6 24 10 26 14" stroke="#e9e1cc" stroke-dasharray="5 4" fill="none" stroke-width="2"/><rect x="24" y="200" width="312" height="12" fill="#000" opacity=".5"/><path d="M218 238l14-7 14 5-14 7z" fill="#f2d7e0"/><rect x="270" y="224" width="70" height="44" rx="4" fill="#6b4a2a"/><rect x="295" y="216" width="20" height="10" fill="none" stroke="#3b2a1e" stroke-width="3"/><rect x="278" y="220" width="44" height="7" fill="#efe6d2"/>`],
+  [1,()=>`<rect x="6" y="0" width="16" height="300" fill="#22150c"/><rect x="0" y="118" width="34" height="8" fill="#b08a4a"/><rect x="0" y="190" width="34" height="8" fill="#b08a4a"/>`]]},
+ {n:'Cửa khoang',l:[[.2,()=>W3('#3e2616')],
+  [.6,()=>`${F3()}<rect x="100" y="34" width="160" height="180" fill="#5a3a22" stroke="#b08a4a" stroke-width="4"/><rect x="116" y="50" width="128" height="70" fill="#3b2a1e"/><rect x="116" y="130" width="128" height="70" fill="#3b2a1e"/><rect x="226" y="136" width="16" height="30" rx="3" fill="#b08a4a"/><circle cx="234" cy="146" r="4" fill="#3b2a1e"/><rect x="232" y="150" width="4" height="8" fill="#3b2a1e"/>${glow(180,216,60)}<rect x="100" y="210" width="160" height="4" fill="#ffd89a" opacity=".85"/><rect x="44" y="70" width="12" height="6" fill="#b08a4a"/><path d="M30 76c0 30 4 60 20 80h20c10-20 10-50 0-80z" fill="#2a2a32"/><path d="M32 72c0-14 36-14 36 0z" fill="#1a1a1a"/><rect x="28" y="70" width="44" height="4" fill="#111"/><rect x="104" y="38" width="16" height="10" fill="#efe6d2" transform="rotate(-8 112 43)"/>`]]}],
+dining:[
+ {n:'Bàn đầu',l:[[.2,()=>`${W3('#3e2616')}${mwin(18,40,112,80)}${mwin(230,40,112,80)}<rect x="160" y="44" width="40" height="56" fill="#efe6d2"/><rect x="164" y="50" width="32" height="8" fill="#8e1f27"/><path d="M164 66h32M164 74h24M164 82h28M164 90h20" stroke="#6b5f4c"/>`],
+  [.6,()=>`${F3('#3a1a14')}${glow(250,168,60)}${big(180,128,1.7,person(0,0,'#2b2b2b','#d9b597','#2a1d15'))}<circle cx="173" cy="128" r="5" fill="none" stroke="#111" stroke-width="1.5"/><circle cx="187" cy="128" r="5" fill="none" stroke="#111" stroke-width="1.5"/><rect x="80" y="180" width="200" height="12" fill="#f2efe6"/><path d="M80 192h200l-6 22H86z" fill="#e3ddd0"/><rect x="246" y="164" width="8" height="16" fill="#b08a4a"/><path d="M238 164h24l-5-12h-14z" fill="#e9c98a"/><ellipse cx="140" cy="182" rx="18" ry="4" fill="#fff"/><path d="M210 168c0 8 10 8 10 0zM215 176v4" stroke="#e8efe9" fill="#8e1f27" opacity=".8"/>`],
+  [1,()=>`<path d="M0 222h76v78H0z" fill="#5a1a1a"/><path d="M0 214h82v10H0z" fill="#3a1008"/>`]]},
+ {n:'Quầy rượu',l:[[.2,()=>`${W3('#3e2616')}${range(3,r=>`<rect x="30" y="${50+r*30}" width="300" height="4" fill="#22150c"/>${range(16,i=>`<path d="M${38+i*18} ${50+r*30}v-14q0-5 3-6v-5h4v5q3 1 3 6v14z" fill="${['#2f5a3a','#8a4a1a','#d8c890','#5a1a2a'][(i+r)%4]}"/>`)}`)}`],
+  [.6,()=>`${F3('#3a1a14')}<rect x="20" y="170" width="320" height="44" fill="#5a3a22"/><rect x="16" y="164" width="328" height="8" fill="#b08a4a"/><path d="M146 164l24-8 24 8-24 4z" fill="#efe6d2"/><path d="M170 156v12" stroke="#9a8a6a"/><rect x="268" y="146" width="40" height="18" fill="#3b2a1e"/><path d="M298 146c-6-30 10-50 40-56l6 12c-24 6-34 24-32 44z" fill="#b08a4a"/><circle cx="288" cy="146" r="10" fill="#111"/>`],
+  [1,()=>`<ellipse cx="90" cy="262" rx="40" ry="10" fill="#6b1f24"/><rect x="86" y="262" width="8" height="40" fill="#22150c"/>`]]}],
+conductor:[
+ {n:'Kệ & móc áo',l:[[.2,()=>`${W3('#3b2616')}${mwin(222,50,100,70)}`],
+  [.6,()=>`${F3('#24160c')}<rect x="30" y="112" width="150" height="6" fill="#22150c"/><path d="M76 88l4-6h22l4 6z" fill="#6f747a"/><rect x="76" y="88" width="30" height="24" rx="2" fill="#8a8f96"/><rect x="80" y="96" width="22" height="8" fill="#efe6d2"/><rect x="118" y="92" width="24" height="20" fill="#6b4a2a"/><rect x="148" y="84" width="14" height="28" fill="#2f4a3a"/><rect x="40" y="96" width="26" height="16" fill="#5a3a22"/><rect x="186" y="34" width="4" height="12" fill="#22150c"/><path d="M166 62c0-12 10-18 22-18s22 6 22 18z" fill="#1d2b33"/><rect x="164" y="60" width="48" height="5" fill="#111"/><rect x="182" y="50" width="12" height="4" fill="#b08a4a"/><path d="M168 66c-4 40-2 80 4 120h32c6-40 8-80 4-120z" fill="#1d2b33"/>${range(4,i=>`<circle cx="188" cy="${82+i*22}" r="2.4" fill="#b08a4a"/>`)}`]]},
+ {n:'Bàn làm việc',l:[[.2,()=>W3('#3b2616')],
+  [.6,()=>`${F3('#24160c')}${glow(262,150,80)}<rect x="256" y="168" width="12" height="16" fill="#8a6a35"/><path d="M246 168h32l-7-18h-18z" fill="#e9c98a"/><rect x="60" y="184" width="240" height="10" fill="#5a3a22"/><rect x="70" y="194" width="8" height="20" fill="#22150c"/><rect x="282" y="194" width="8" height="20" fill="#22150c"/><rect x="166" y="176" width="28" height="8" fill="#b08a4a"/><rect x="168" y="178" width="24" height="4" fill="#5a3a22"/><path d="M92 184l22-6 22 6v-2l-22-6-22 6z" fill="#efe6d2"/><path d="M210 182l20-6" stroke="#111" stroke-width="2"/>`],
+  [1,()=>`<path d="M120 252h120v48H120z" fill="#3a2414"/><rect x="114" y="244" width="132" height="10" fill="#22150c"/>`]]}],
+third:[
+ {n:'Thùng hàng',l:[[.2,()=>`<rect width="360" height="300" fill="#3e3020"/><g stroke="#2a2014" stroke-width="3">${range(16,i=>`<line x1="0" x2="360" y1="${i*14}" y2="${i*14}"/>`)}</g>${mwin(28,40,84,60)}${mwin(248,40,84,60)}`],
+  [.6,()=>`${F3('#2a2014')}<g class="swing"><path d="M180 0v50" stroke="#22150c" stroke-width="2"/>${glow(180,70,120)}<rect x="170" y="50" width="20" height="28" rx="3" fill="#e9c98a"/><rect x="168" y="48" width="24" height="4" fill="#22150c"/></g>${big(110,160,1.5,person(0,0,'#3a4a3a','#c9a184','#1d1410'))}${big(250,160,1.5,person(0,0,'#4a3a2a','#d9b597','#1d1410'))}${big(180,142,1.5,person(0,0,'#e8e0cc','#d9b597','#120c08'))}<rect x="136" y="196" width="88" height="40" fill="#8a6a35"/><path d="M136 206h88" stroke="#5a3a22"/>${range(5,i=>`<rect x="${158+i*9}" y="${186+(i%2)*2}" width="7" height="14" fill="${i%2?'#efe6d2':'#e6cf9a'}" transform="rotate(${-14+i*7} ${161+i*9} 193)"/>`)}`],
+  [1,()=>`<rect x="0" y="236" width="120" height="16" fill="#6b4a2a"/><rect x="0" y="252" width="120" height="48" fill="#4a3220"/>`]]},
+ {n:'Cuối toa',l:[[.2,()=>`<rect width="360" height="300" fill="#3a2c1c"/><g stroke="#2a2014" stroke-width="3">${range(16,i=>`<line x1="0" x2="360" y1="${i*14}" y2="${i*14}"/>`)}</g>${mwin(140,50,80,56)}`],
+  [.6,()=>`${F3('#2a2014')}<rect x="10" y="40" width="110" height="6" fill="#5a3a22"/><rect x="240" y="40" width="110" height="6" fill="#5a3a22"/><rect x="20" y="22" width="40" height="18" fill="#6b4a2a"/><rect x="66" y="26" width="30" height="14" fill="#8a6a35"/><rect x="250" y="20" width="50" height="20" fill="#4a3a2a"/><rect x="10" y="150" width="110" height="12" fill="#6b4a2a"/><rect x="240" y="150" width="110" height="12" fill="#6b4a2a"/>${big(60,120,1.4,person(0,0,'#3a3a2a','#c9a184','#1d1410'))}${big(300,124,1.4,person(0,0,'#2a3a4a','#d9b597','#1d1410'))}<path d="M40 112c0-10 40-10 40 0z" fill="#8a7a4a"/><ellipse cx="180" cy="236" rx="22" ry="12" fill="#8a6a35"/><path d="M162 232q18-14 36 0" stroke="#5a3a22" stroke-width="3" fill="none"/>`]]}],
+engine:[
+ {n:'Lò than',l:[[.2,()=>`<rect width="360" height="300" fill="#16110e"/><g stroke="#3a2a20" stroke-width="12" fill="none"><path d="M0 40h120c20 0 20 40 40 40h200"/><path d="M40 0v100"/></g>${range(3,i=>`<g transform="translate(${220+i*46} 50)"><circle r="16" fill="#e9e1cc" stroke="#8a6a35" stroke-width="4"/><path d="M0 0l${8-i*5} -10" stroke="#8e1f27" stroke-width="2"/></g>`)}`],
+  [.6,()=>`${glow(170,190,150,'glowo')}<rect x="96" y="128" width="148" height="112" rx="8" fill="#2a2420"/><rect x="120" y="148" width="100" height="72" rx="36" fill="#ff8a3a" class="flick"/><path d="M130 218c6-22 16-12 18-30 6 14 12 6 14-10 6 16 14 14 14 40z" fill="#ffd36a" class="flick"/><rect y="240" width="360" height="60" fill="#1d1612"/>${range(14,i=>`<ellipse cx="${10+i*9}" cy="${276-(i%4)*7}" rx="10" ry="8" fill="#0a0806"/>`)}${big(290,118,1.8,`<path d="M-16 44c0-22 6-30 16-30s16 8 16 30z" fill="#3a3a3a"/><circle r="10" fill="#b88a6a"/><path d="M-10 0c0-8 4-12 10-12s10 4 10 11c-3-3-6-4-10-4s-7 1-10 5z" fill="#1a1410"/>`)}<path d="M262 200l-40 40" stroke="#6b4a2a" stroke-width="6"/><path d="M226 236l-16 12 10 8z" fill="#6f6f6f"/>`]]},
+ {n:'Buồng lái',l:[[.2,()=>`<rect width="360" height="300" fill="#14100e"/>${mwin(60,30,240,110)}`],
+  [.6,()=>`<rect y="150" width="360" height="150" fill="#2a2420"/>${range(5,i=>`<g transform="translate(${60+i*60} 190)"><circle r="18" fill="#e9e1cc" stroke="#b08a4a" stroke-width="4"/><path d="M0 0l${10-i*4} -12" stroke="#8e1f27" stroke-width="2"/></g>`)}<path d="M120 300l20-60M240 300l-20-60" stroke="#b08a4a" stroke-width="8"/><circle cx="140" cy="236" r="8" fill="#8e1f27"/><circle cx="220" cy="236" r="8" fill="#2f5a3a"/>`]]}]
+};
+IC.hg='<rect width="80" height="60" fill="#1a1410"/><path d="M28 8h24M28 52h24" stroke="#ffd89a" stroke-width="3"/><path d="M30 10c0 14 20 14 20 20s-20 6-20 20h20c0-14-20-14-20-20s20-6 20-20z" fill="none" stroke="#ffd89a" stroke-width="2.5"/><path d="M34 46h12l-6-8z" fill="#e8c98a"/>';
+IC.watch='<rect width="80" height="60" fill="#0e1a16"/><circle cx="40" cy="32" r="20" fill="#e9e1cc" stroke="#b08a4a" stroke-width="4"/><rect x="36" y="6" width="8" height="6" fill="#b08a4a"/><path d="M40 32V18M40 32l8 6" stroke="#1d1a16" stroke-width="2.4"/><path d="M28 20l10 10-6 10M38 30l12 -4" stroke="#6b6250" stroke-width="1.2" fill="none"/>';
+
+/* ---------- San Francisco 1961: Victorian house, first-person views ---------- */
+const vwall=(c='#2a3a2e',p='#c9a060')=>`<rect width="360" height="300" fill="${c}"/><g fill="${p}" opacity=".09">${range(9,r=>range(10,i=>`<path transform="translate(${18+i*36+(r%2)*18} ${14+r*24})" d="M0-7c4 4 4 10 0 14-4-4-4-10 0-14zM-7 0c4-4 10-4 14 0-4 4-10 4-14 0z"/>`))}</g><rect y="150" width="360" height="64" fill="#3a2414"/><g stroke="#22150c" stroke-width="3">${range(6,i=>`<rect x="${8+i*60}" y="158" width="48" height="48" fill="none"/>`)}</g><rect y="146" width="360" height="6" fill="#5a3a22"/><rect width="360" height="10" fill="#5a3a22"/>`;
+const vfloor=(c='#3a2414')=>`<rect y="214" width="360" height="86" fill="${c}"/><g stroke="#000" stroke-opacity=".3">${range(9,i=>`<line x1="${i*45}" y1="214" x2="${i*45-30}" y2="300"/>`)}</g><rect y="210" width="360" height="6" fill="#22150c"/><ellipse cx="180" cy="262" rx="150" ry="26" fill="#5a1a24" opacity=".55"/>`;
+const fogwin=(x,y,w,h)=>{const id='fw'+(CLIP++);return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5a6e7e"/><path d="M${x} ${y+h*.75}h${w*.2}v${-h*.3}h${w*.08}v${h*.3}h${w*.3}v${-h*.45}h${w*.06}v${h*.45}h${w*.36}V${y+h}H${x}z" fill="#3a4a56"/><path d="M${x+w*.5} ${y+h*.35}q${w*.2} ${h*.3} ${w*.5} ${h*.32}" stroke="#a8402a" stroke-width="3" fill="none" opacity=".6"/><g class="scroll">${[0,1].map(k=>`<ellipse cx="${x+k*w+w*.3}" cy="${y+h*.6}" rx="${w*.4}" ry="${h*.14}" fill="#dfe7ec" opacity=".5"/><ellipse cx="${x+k*w+w*.8}" cy="${y+h*.4}" rx="${w*.35}" ry="${h*.1}" fill="#dfe7ec" opacity=".4"/>`).join('')}</g></g><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#e8e0cc" stroke-width="6"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h*.45}h${w}" stroke="#e8e0cc" stroke-width="4"/>`};
+const sflamp=(x,y)=>`${glow(x,y-10,80)}<rect x="${x-2}" y="${y-20}" width="4" height="22" fill="#8a6a35"/><path d="M${x-16} ${y-20}h32l-8-18h-16z" fill="#c9a060"/><path d="M${x-16} ${y-20}h32" stroke="#6b1f24" stroke-width="2"/>`;
+const pp=(x,y,s,c,skin,hair)=>big(x,y,s,person(0,0,c,skin,hair));
+Object.assign(VIEWS,{
+sfstudy:[
+ {n:'Bàn làm việc',l:[[.2,()=>`${vwall()}${fogwin(130,28,100,96)}<path d="M118 22h20v110c-8 8-14 8-20 0zM222 22h20v110c-6 8-12 8-20 0z" fill="#5a1a24"/>`],
+  [.6,()=>`${vfloor()}${sflamp(270,140)}<rect x="80" y="140" width="230" height="10" fill="#4a2a16"/><rect x="88" y="150" width="70" height="60" fill="#3a2010"/><rect x="232" y="150" width="70" height="60" fill="#3a2010"/><rect x="104" y="120" width="64" height="22" fill="#5a3a22"/><path d="M104 120l10-14h44l10 14" fill="#4a2a16"/><path d="M196 140l18-5 18 5v-2l-18-5-18 5z" fill="#efe6d2"/><path d="M200 134h12M200 137h10" stroke="#6b5f4c" stroke-width=".8"/><rect x="292" y="168" width="64" height="6" fill="#4a2a16"/><rect x="320" y="174" width="6" height="40" fill="#2a1a10"/><rect x="298" y="158" width="52" height="10" fill="#e8e0cc"/>${range(4,i=>`<rect x="${298+i*13}" y="158" width="6.5" height="5" fill="#1a1a1a"/><rect x="${304.5+i*13}" y="163" width="6.5" height="5" fill="#1a1a1a"/>`)}<path d="M326 152l4-6 4 6z" fill="#1a1a1a"/>${tape(120,236)}`],
+  [1,()=>`<path d="M140 250c0-20 10-30 40-30s40 10 40 30v50h-80z" fill="#4a1a1a"/><path d="M136 246h88" stroke="#2a0a0a" stroke-width="6"/>`]]},
+ {n:'Lò sưởi',l:[[.2,()=>`${vwall()}<rect x="140" y="20" width="80" height="60" fill="#8a6a35"/><rect x="146" y="26" width="68" height="48" fill="#3a3a2a"/><circle cx="180" cy="44" r="10" fill="#c9a184"/><path d="M164 74c2-14 8-18 16-18s14 4 16 18z" fill="#2a2a32"/><path d="M146 26l20 0" stroke="#111" stroke-width="5"/>`],
+  [.6,()=>`${vfloor()}${glow(180,180,110,'glowo')}<rect x="104" y="90" width="152" height="10" fill="#e8e0cc"/><rect x="112" y="100" width="136" height="114" fill="#6a5a4a"/><path d="M136 214v-70a44 44 0 0 1 88 0v70z" fill="#120a06"/><path d="M150 210c6-16 14-8 16-22 6 12 10 4 12-8 6 14 12 10 12 30z" fill="#ff8a3a" class="flick"/><path d="M168 212l14-6 12 4-12 6z" fill="#efe6d2"/><path d="M168 212l14-6" stroke="#1a1a1a" stroke-width="2"/><g transform="translate(88 234)"><path d="M-10 10v-18c0-8 6-14 12-14 4 0 6 4 4 8l6 2-4 8h4v14z" fill="#b08a4a"/><circle cx="6" cy="6" r="3" fill="#8e1f27"/></g><circle cx="252" cy="228" r="3" fill="#f7f3ea"/><path d="M252 228l12-4" stroke="#c9a060" stroke-width="1.5"/><path d="M280 214c0-30 10-40 36-40s34 10 34 40v40h-70z" fill="#5a1a24"/>`]]},
+ {n:'Kệ sách',l:[[.2,()=>`${vwall('#24302a')}`],
+  [.6,()=>`${vfloor()}<rect x="20" y="16" width="320" height="140" fill="#3a2010"/>${range(4,r=>`<rect x="20" y="${48+r*34}" width="320" height="4" fill="#22150c"/>${range(26,i=>`<rect x="${26+i*12}" y="${22+r*34+(i%4)*2}" width="9" height="${24-(i%4)*2}" fill="${['#5a1a24','#2a3a4a','#6b5a2a','#2a4a3a','#4a2a3a'][(i+r)%5]}"/>`)}`)}<rect x="100" y="156" width="160" height="58" fill="#4a2a16"/><rect x="120" y="164" width="120" height="20" fill="#3a2010"/><rect x="128" y="182" width="104" height="26" fill="#2a1408"/><rect x="150" y="176" width="40" height="14" fill="#efe6d2"/><circle cx="200" cy="180" r="9" fill="#c9a060"/><circle cx="200" cy="180" r="6" fill="#efe6d2"/>`]]}],
+sfliving:[
+ {n:'Bàn tiệc',l:[[.2,()=>`${vwall('#3a2a2e','#e8c98a')}${fogwin(40,30,70,90)}${fogwin(250,30,70,90)}<rect x="146" y="26" width="68" height="84" fill="#8a6a35"/><rect x="152" y="32" width="56" height="72" fill="#d8cfc4"/><circle cx="180" cy="58" r="12" fill="#b89a7a"/><path d="M162 100c2-18 10-24 18-24s16 6 18 24z" fill="#3a3a3a"/><path d="M146 26l30 30M214 26l-30 30" stroke="#111" stroke-width="5"/>`],
+  [.6,()=>`${vfloor()}<rect x="60" y="160" width="200" height="10" fill="#f2efe6"/><path d="M60 170h200l-8 44H68z" fill="#e3ddd0"/><ellipse cx="110" cy="158" rx="22" ry="5" fill="#c9c2b0"/><ellipse cx="170" cy="158" rx="18" ry="4" fill="#c9c2b0"/><path d="M210 158v-14h6v14z" fill="#5a1a24"/><g transform="translate(160 132)"><circle r="22" fill="none" stroke="#2f4a3a" stroke-width="10"/>${range(8,i=>`<circle cx="${Math.cos(i*.8)*22}" cy="${Math.sin(i*.8)*22}" r="4" fill="#f2efe6"/>`)}<path d="M-6 20l6 14 6-14" fill="#111"/></g>${pp(280,120,1.7,'#2a2e3a','#d9b597','#6a5a4a')}<rect x="292" y="140" width="14" height="18" fill="#efe6d2" transform="rotate(10 299 149)"/>`],
+  [1,()=>`<path d="M0 230c0-20 20-28 50-28h40v98H0z" fill="#3a2a3a"/>`]]},
+ {n:'Lối vào',l:[[.2,()=>`${vwall('#3a2a2e','#e8c98a')}`],
+  [.6,()=>`${vfloor('#2e1e12')}<rect x="40" y="30" width="8" height="184" fill="#3a2010"/><path d="M20 40h48" stroke="#b08a4a" stroke-width="4"/><path d="M24 44c-4 40-2 80 4 110h22c4-30 4-70-2-110z" fill="#2a2a32"/><path d="M52 44c-4 30-2 70 4 100h16c4-30 2-70-4-100z" fill="#5a3a2a"/><rect x="74" y="110" width="48" height="6" fill="#5a3a22"/><path d="M80 110c2-8 14-8 16 0zM96 110c2-8 14-8 16 0z" fill="#e8e0cc"/><path d="M84 108l4-4M100 108l4-4" stroke="#1a1a1a" stroke-width="2"/><path d="M200 214l20-20h20l20-20h20l20-20h20l20-20h40v80z" fill="#4a2a16"/><path d="M200 214l150-130" stroke="#b08a4a" stroke-width="4"/>${range(6,i=>`<rect x="${214+i*22}" y="${150-i*20}" width="3" height="${60}" fill="#2a1a10"/>`)}${sflamp(170,120)}`]]}],
+sfkitchen:[
+ {n:'Bồn rửa',l:[[.2,()=>`<rect width="360" height="300" fill="#d8d0c0"/><g stroke="#b8ae98">${range(13,i=>`<line x1="${i*30}" y1="0" x2="${i*30}" y2="214"/>`)}${range(8,i=>`<line y1="${i*30}" y2="${i*30}" x1="0" x2="360"/>`)}</g><rect width="360" height="300" fill="#0a1020" opacity=".35"/>${fogwin(120,30,90,70)}`],
+  [.6,()=>`${vfloor('#5a5048')}<rect x="20" y="140" width="320" height="74" fill="#e8e0cc"/><rect x="16" y="134" width="328" height="8" fill="#9aa0a6"/><rect x="130" y="138" width="80" height="20" fill="#6f7a80"/><path d="M170 138v-24h10" stroke="#9aa0a6" stroke-width="4" fill="none"/>${range(5,i=>`<ellipse cx="${60+i*6}" cy="${130-i*5}" rx="20" ry="4" fill="#f7f3ea" stroke="#c9c2b0"/>`)}<rect x="282" y="40" width="44" height="58" fill="#f7f3ea"/><rect x="282" y="40" width="44" height="8" fill="#2f5a8a"/><path d="M288 58h30M288 66h24M288 74h28M288 82h20" stroke="#6b5f4c"/><circle cx="304" cy="44" r="3" fill="#c8323c"/>${pp(240,116,1.5,'#f2efe6','#c89a72','#1a1210')}`]]},
+ {n:'Phòng quản gia',l:[[.2,()=>`<rect width="360" height="300" fill="#4a3a3a"/><rect x="60" y="40" width="50" height="40" fill="#8a6a35"/><rect x="64" y="44" width="42" height="32" fill="#6a9ab8"/><path d="M64 76l12-14 10 8 10-12 10 18z" fill="#3a6a4a"/>`],
+  [.6,()=>`${vfloor('#3a2a22')}<rect x="30" y="150" width="190" height="40" fill="#efe6d2"/><rect x="30" y="140" width="40" height="20" rx="6" fill="#f7f3ea"/><rect x="30" y="160" width="190" height="54" fill="#6b4a5a"/><rect x="236" y="160" width="60" height="54" fill="#4a2a16"/><rect x="250" y="152" width="30" height="10" fill="#efe6d2"/><path d="M254 156h22" stroke="#6b5f4c"/>${sflamp(300,150)}`]]}],
+sfgreen:[
+ {n:'Giàn lan',l:[[.2,()=>`<rect width="360" height="300" fill="#6a7e86"/><g stroke="#e8ece8" stroke-width="3">${range(7,i=>`<line x1="${i*60}" y1="0" x2="${i*60}" y2="214"/>`)}<path d="M0 60L180 0 360 60"/><line x1="0" x2="360" y1="120" y2="120"/></g><g class="scroll">${[0,1].map(k=>`<ellipse cx="${k*360+100}" cy="100" rx="140" ry="22" fill="#e8eef0" opacity=".45"/><ellipse cx="${k*360+280}" cy="160" rx="120" ry="18" fill="#e8eef0" opacity=".35"/>`).join('')}</g>`],
+  [.6,()=>`<rect y="214" width="360" height="86" fill="#4a3a2a"/>${range(3,r=>`<rect x="10" y="${120+r*36}" width="340" height="6" fill="#6b4a2a"/>${range(9,i=>`<rect x="${20+i*38}" y="${106+r*36}" width="14" height="14" fill="#8a4a2a"/><path d="M${27+i*38} ${106+r*36}c-6-12-14-14-16-24 8 2 14 8 16 16 2-10 8-16 16-18-2 10-10 14-16 26z" fill="#3d7a52"/><circle cx="${22+i*38}" cy="${86+r*36}" r="4" fill="${['#e8a0c8','#f2efe6','#c890e0'][(i+r)%3]}"/>`)}`)}<rect x="120" y="196" width="120" height="8" fill="#6b4a2a"/><rect x="160" y="186" width="40" height="10" fill="#efe6d2"/>`]]}],
+sfporch:[
+ {n:'Cổng sắt',l:[[.2,()=>`<rect width="360" height="300" fill="#4a5a66"/><path d="M0 170h60v-60h20v60h80v-90h16v90h60v-40h30v40h94v130H0z" fill="#2a343c"/><g class="scroll">${[0,1].map(k=>`<ellipse cx="${k*360+120}" cy="150" rx="180" ry="30" fill="#dfe7ec" opacity=".55"/><ellipse cx="${k*360+300}" cy="210" rx="160" ry="26" fill="#dfe7ec" opacity=".45"/>`).join('')}</g>`],
+  [.6,()=>`<rect y="214" width="360" height="86" fill="#3a3a3a"/>${range(5,i=>`<rect x="${120-i*10}" y="${214+i*16}" width="${120+i*20}" height="14" fill="${i%2?'#4a4a4a':'#555'}"/>`)}<g stroke="#111" stroke-width="4">${range(12,i=>`<line x1="${30+i*26}" y1="60" x2="${30+i*26}" y2="214"/>`)}<line x1="20" x2="340" y1="80" y2="80"/><line x1="20" x2="340" y1="190" y2="190"/></g>${range(12,i=>`<path d="M${24+i*26} 62l6-12 6 12z" fill="#111"/>`)}<rect x="316" y="30" width="6" height="184" fill="#1a1a1a"/>${glow(319,36,90)}<rect x="308" y="20" width="22" height="18" fill="#ffd89a"/><rect x="190" y="232" width="22" height="10" fill="#efe6d2" transform="rotate(-12 201 237)"/>`]]},
+ {n:'Hành lang',l:[[.2,()=>`${vwall('#2e2a3a','#e8c98a')}`],
+  [.6,()=>`${vfloor('#2e1e12')}<rect x="120" y="150" width="120" height="8" fill="#5a3a22"/><rect x="130" y="158" width="100" height="56" fill="#4a2a16"/><rect x="160" y="110" width="8" height="40" fill="#1a1a1a"/><circle cx="164" cy="108" r="7" fill="#1a1a1a"/><path d="M178 120c8-4 12 4 10 12" stroke="#1a1a1a" stroke-width="5" fill="none"/><rect x="184" y="140" width="34" height="10" fill="#efe6d2"/><path d="M188 144h26" stroke="#6b5f4c"/>${sflamp(90,140)}<rect x="270" y="150" width="30" height="64" rx="4" fill="#3a3a3a"/><path d="M276 150v-40M290 150v-46" stroke="#1a1a1a" stroke-width="3"/>`]]}]
+});
+IC.bookend='<rect width="80" height="60" fill="#3a2414"/><path d="M26 52V30c0-10 8-18 16-18 6 0 8 6 6 10l8 3-6 10h6v17z" fill="#b08a4a"/><circle cx="46" cy="40" r="4" fill="#8e1f27"/>';
+IC.chess='<rect width="80" height="60" fill="#3a2414"/><rect x="12" y="10" width="56" height="40" fill="#e8e0cc"/>'+[0,1,2,3].map(r=>[0,1,2,3].map(i=>(i+r)%2?`<rect x="${12+i*14}" y="${10+r*10}" width="14" height="10" fill="#1a1a1a"/>`:'').join('')).join('')+'<path d="M36 24l4-8 4 8z" fill="#c8323c"/>';
+IC.pin='<rect width="80" height="60" fill="#120a06"/><path d="M20 40l40-16" stroke="#c9a060" stroke-width="3"/><circle cx="20" cy="40" r="7" fill="#f7f3ea"/><circle cx="18" cy="38" r="2" fill="#fff"/>';
+IC.gloves='<rect width="80" height="60" fill="#3a2a2e"/><path d="M16 50V24c0-6 10-6 10 0v-6c0-6 8-6 8 0v4c0-6 8-6 8 0v28z" fill="#e8e0cc"/><path d="M44 50V26c0-6 10-6 10 0v-6c0-6 8-6 8 0v4c0-6 8-6 8 0v26z" fill="#e8e0cc"/><path d="M20 40c6-4 14 2 20-2M48 42c6-4 14 2 20-2" stroke="#2a2a2a" stroke-width="3" opacity=".7"/>';
+IC.phone2='<rect width="80" height="60" fill="#2e2a3a"/><rect x="26" y="18" width="8" height="32" fill="#1a1a1a"/><circle cx="30" cy="16" r="7" fill="#1a1a1a"/><path d="M40 26c10-6 16 4 12 14" stroke="#1a1a1a" stroke-width="6" fill="none"/><rect x="46" y="40" width="26" height="14" fill="#efe6d2"/><path d="M50 45h18M50 49h12" stroke="#6b5f4c"/>';
+IC.cert='<rect width="80" height="60" fill="#4a3a2a"/><rect x="18" y="6" width="44" height="50" fill="#f7f3ea"/><rect x="22" y="10" width="36" height="6" fill="#1a1a1a"/><path d="M24 22h32M24 28h28M24 34h30" stroke="#6b5f4c"/><path d="M26 46q8-8 14 0t14-2" stroke="#2f4a8a" stroke-width="1.5" fill="none"/>';
 
 /* ---------- case files ---------- */
 const CASES=[
@@ -1227,6 +1378,165 @@ CASES.push(
 );
 CASES.sort((a,b)=>+a.year-+b.year);
 
+/* ---------- Chuyến tàu 1936: first-person edition ---------- */
+CASES.splice(CASES.findIndex(c=>c.id==='tau'),1,
+{id:'tau',ver:'fp1',fp:1,amb:'train',title:'Chuyến tàu Xuyên Đông Dương',era:'past',year:'1936',place:'Tàu Hà Nội – Sài Gòn, đoạn Tourane – Quy Nhơn',blurb:'Chuyến tàu xuyên Đông Dương đầu tiên lao qua đêm. Một nhà buôn tơ lụa người Hoa chết trong khoang hạng nhất khóa trái.',diff:'Vừa',cover:'cabin',
+ start:1400,end:1740,deadline:'05:00',sealCost:20,culprit:'tan',motive:'revenge',need:2,paper:'Đông Dương Thời Báo',
+ intro:{tag:'23:20 · THÁNG 10/1936 · GIỮA TOURANE VÀ QUY NHƠN',p:['Chiếc đồng hồ của ông nội lại nóng ran trong túi áo. Một cú giật, và tôi đứng giữa hành lang một toa tàu đang lao qua đêm. Tờ báo bỏ quên trên ghế ghi tháng Mười, năm 1936: chuyến tàu xuyên Đông Dương đầu tiên.','Người ta vừa tìm thấy <b>Hứa Đạt</b>, nhà buôn tơ lụa người Hoa ở Chợ Lớn, chết trong khoang hạng nhất số 3. Trưởng tàu tưởng tôi là nhà báo Mỹ đi cùng chuyến và nhờ tôi xem giúp. Tàu tới ga Diêu Trì lúc <b>5 giờ sáng</b>, cảnh sát Pháp chờ sẵn ở đó. Tôi có đến lúc ấy.'],
+  seal:['Khóa cửa nối các toa, giữ mọi người tại chỗ','Mất 20 phút, nhưng không ai đi lại giữa các toa được.'],rush:['Đi thẳng tới khoang số 3','Không mất thời gian, nhưng ai đó có thể kịp phi tang.']},
+ vanish:{id:'t_photo',at:1460,gone:'Bàn làm việc của ông Sáu giờ trống trơn. Tấm ảnh lúc nãy úp ở đây đã biến mất. Ai đó nhanh tay hơn tôi.'},
+ hg:{room:'cabin',v:2,hx:112,hy:43,t:'Kẹp trong khung cửa là một mảnh giấy nhỏ in hình chiếc đồng hồ cát. Mặt sau, nét chữ nghiêng: "Anh lại đến muộn, Nathan." Ở năm 1936 này, ai có thể biết tên tôi?'},
+ hints:[{c:'t_doctor',t:'Anh hỏi bác sĩ trên tàu chưa? Biết giờ chết thì mới loại được người có chứng cứ ngoại phạm.'},
+  {c:'t_order',t:'Tài liệu em tìm được nói toa ăn có sổ gọi món. Thử xem ai mang rượu tới khoang số 3.'},
+  {c:'t_stoker',t:'Đầu máy có người làm suốt đêm. Thợ đốt lò hẳn thấy hết ai ra vào.'},
+  {d:'d3',t:'Ổ khóa không bị cạy. Anh thử hỏi xem ai giữ chìa mở được mọi khoang.'},
+  {c:'t_photo',t:'Lá thư nhắc tới nhà họ Phan ở Quảng Ngãi. Trên tàu này có ai có thể là người nhà họ Phan không?'},
+  {t:'Em nghĩ anh có đủ manh mối rồi. Nhớ chọn đúng động cơ, và đưa những bằng chứng chỉ thẳng vào một người.'}],
+ order:['cabin','dining','conductor','third','engine'],
+ rooms:{cabin:{n:'Khoang hạng nhất số 3',s:'Khoang số 3',no:'01',d:'Ông Hứa gục trên giường dưới, ly rượu còn trên bàn. Bánh sắt nghiến ray đều đều dưới chân tôi.'},
+  dining:{n:'Toa ăn',s:'Toa ăn',no:'02',d:'Toa ăn còn mùi khói xì gà, máy hát quay chậm một bản tango. Bác sĩ Hoàng, một hành khách, vẫn ngồi ở bàn đầu.'},
+  conductor:{n:'Buồng trưởng toa',s:'Buồng trưởng toa',no:'03',d:'Buồng của trưởng toa Sáu Tấn hẹp như cái tủ. Mọi thứ xếp ngay ngắn đến mức tôi thấy đáng ngờ.'},
+  third:{n:'Toa hạng ba',s:'Toa hạng ba',no:'04',d:'Ồn ào, mùi thuốc lào và mồ hôi. Dưới ngọn đèn bão lắc lư, vài người vẫn chưa ngủ.'},
+  engine:{n:'Đầu máy',s:'Đầu máy',no:'05',d:'Hơi nóng tạt vào mặt tôi. Lò than đỏ rực, thợ đốt lò không ngừng tay xúc than.'}},
+ clues:{
+  t_glass:{room:'cabin',v:0,hx:167,hy:146,ic:'glass',n:'Ly rượu Martell',t:'Tôi nghiêng ly rượu dưới ánh đèn. Còn một ngụm, đáy lắng một lớp cặn trắng. Chai Martell gần như còn nguyên: ông Hứa chỉ kịp uống một ly.'},
+  t_hanky:{room:'cabin',v:1,hx:232,hy:236,ic:'hanky',n:'Khăn tay chữ H',t:'Dưới gầm giường có một chiếc khăn lụa thêu chữ "H", thơm mùi nước hoa Pháp. Chữ H của ai đây?'},
+  t_letter:{room:'cabin',v:1,hx:300,hy:224,ic:'letter',n:'Thư nặc danh',t:'Trong vali có một lá thư không ký tên: "Ông nợ nhà họ Phan ở Quảng Ngãi một mạng người. Năm 1921 ông đã quên, nhưng tôi thì không."'},
+  t_lock:{room:'cabin',v:2,hx:234,hy:150,ic:'key',n:'Ổ khóa khoang',t:'Ổ khóa không một vết cạy. Cửa bị khóa từ bên ngoài, mà loại khóa này chỉ mở được bằng chìa tổng của trưởng toa.'},
+  t_doctor:{room:'dining',v:0,hx:180,hy:128,ic:'doc',n:'Lời bác sĩ Hoàng',t:'Bác sĩ Hoàng nói nhỏ với tôi: ông Hứa mất khoảng 22:50 đến 23:05, nhiều khả năng do trúng độc từ thứ ông vừa uống.'},
+  t_program:{room:'dining',v:0,hx:180,hy:72,ic:'ticket',n:'Tờ chương trình',t:'Tờ chương trình dán trên cột ghi: cô Hélène Marchand hát tại toa ăn từ 22:30 đến 23:15. Cả toa đều nghe.'},
+  t_order:{room:'dining',v:1,hx:170,hy:160,ic:'ledger',n:'Sổ gọi món',t:'Sổ của bồi bàn ghi: "22:40 – 1 chai Martell, khoang số 3." Bên cạnh có dòng chữ nhỏ: "Ông Sáu trưởng toa tự mang tới."'},
+  t_poison:{room:'conductor',v:0,hx:91,hy:100,ic:'tin',n:'Hộp thuốc chuột',t:'Trên kệ có một hộp thiếc thuốc diệt chuột, nắp mở, bột trắng vơi gần nửa. Một buồng nhỏ thế này cần nhiều thuốc chuột đến vậy sao?'},
+  t_photo:{room:'conductor',v:1,hx:180,hy:178,ic:'photo',n:'Tấm ảnh cũ',t:'Một khung ảnh úp mặt trên bàn. Tôi lật lên: một gia đình trước căn nhà gỗ. Mặt sau ghi: "Ba má và em Tấn, Quảng Ngãi, 1920".'},
+  t_cards:{room:'third',v:0,hx:180,hy:192,ic:'cards',n:'Ván bài tứ sắc',t:'Ba người chơi bài tứ sắc đều khai: Hứa Khải ngồi đánh với họ từ 22:00 đến lúc nghe tin dữ, không rời chỗ một bước.'},
+  t_stoker:{room:'engine',v:0,hx:290,hy:128,ic:'fire',n:'Lời thợ đốt lò',t:'Thợ đốt lò kể: gần 23:00, ông Sáu trưởng toa lên đây, ném một gói giấy vào lò rồi đi ngay. Còn ông kỹ sư Tây thì ở đây từ 10 rưỡi, cùng họ sửa nồi hơi.'},
+  t_debt:{hidden:1,ic:'letter',n:'Chuyện năm 1921',t:'Khải kể: năm 1921, chú anh siết ruộng một nhà họ Phan ở Quảng Ngãi. Ông chủ nhà uất ức mà qua đời.'},
+  t_key:{hidden:1,ic:'key',n:'Chìa tổng',t:'Ông Sáu thừa nhận: chìa tổng mở được mọi khoang, luôn đeo ở thắt lưng ông, chưa từng rời người.'}},
+ suspects:{
+  tan:{n:'Phan Văn Tấn',r:'Trưởng toa, 44 tuổi',bg:'#3a2a1a',hi:'(Ông Sáu đứng nghiêm, mũ cầm trên tay.) Thưa ông nhà báo, tôi giúp được gì?',
+   look:{skin:'#c9a184',hair:'#1a1210',cloth:'#1d2b33',top:'uniform',st:'short',acc:['cap','mustache'],br:'M45 53l11 1M64 54l11-1',lip:'#7a4a3a'},
+   topics:[{id:'q1',q:'Ông ở đâu từ 10 giờ tối?',a:'Tôi đi soát vé rồi ngồi ở toa hành lý kiểm hàng, đến khi nghe cậu Khải la lên.'},
+    {id:'q2',q:'Ai giữ chìa mở các khoang?',a:'Chìa tổng thì tôi giữ, đeo ở thắt lưng đây. Không ai mượn được.',gives:'t_key'},
+    {id:'q3',q:'Ông quê ở đâu?',req:'t_letter',a:'Tôi người Bình Định. Theo ngành hỏa xa từ nhỏ.'}],
+   claims:[{id:'s1',after:'q1',t:'"Từ 10 rưỡi tôi ở toa hành lý suốt."',ref:['t_stoker'],rev:'Tôi... có lên đầu máy một lát. Đốt mớ giấy tờ cũ cho khỏi chật chỗ, vậy thôi.'},
+    {id:'s2',after:'q1',t:'"Trước lúc cậu Khải gọi, tôi không hề vào khoang số 3."',ref:['t_order'],rev:'Bồi bàn bận nên tôi mang chai rượu tới giùm. Đặt xuống bàn rồi đi liền.'},
+    {id:'s3',after:'q3',t:'"Tôi người Bình Định, không quen biết gì ông Hứa."',ref:['t_photo'],rev:'(Ông Sáu im rất lâu.) Ba tôi là Phan Văn Lộc. Năm 1921, ông Hứa siết sạch ruộng nhà tôi, ba tôi uất mà chết. Tôi đổi tên, theo hỏa xa, mười lăm năm...'}]},
+  helene:{n:'Hélène Marchand',r:'Ca sĩ người Pháp, 27 tuổi',bg:'#4a1f2a',hi:'(Hélène châm thuốc, giọng Pháp nhừa nhựa.) Ông nhà báo Mỹ à? Hỏi nhanh đi, tôi mệt rồi.',
+   look:{skin:'#f4dcc6',hair:'#d8a850',cloth:'#7a1a2a',top:'gown',st:'wave',acc:['earrings','pearls'],br:'M45 52q6-3 11 0M64 52q5-3 11 0',lip:'#b8323c',lw:3},
+   topics:[{id:'q1',q:'Tối nay cô ở đâu?',a:'Tôi hát ở toa ăn từ 10 rưỡi tới hơn 11 giờ. Cả toa nghe tôi hát.'},
+    {id:'q2',q:'Cô và ông Hứa là gì của nhau?',a:'Ông ta hứa đưa tôi sang Hồng Kông, mở cho tôi một phòng trà. Đàn ông giàu thì hay hứa.'}],
+   claims:[{id:'l1',after:'q1',t:'"Tối nay tôi chưa gặp ông Hứa."',ref:['t_hanky'],rev:'Thôi được... 9 rưỡi tôi có ghé. Cãi nhau một trận vì ông ta nuốt lời chuyện Hồng Kông. Lúc tôi đi, ông ta vẫn còn quát được.'}]},
+  khai:{n:'Hứa Khải',r:'Cháu nạn nhân, 32 tuổi',bg:'#2a3a2a',hi:'(Khải vuốt mái tóc chải bóng, tay còn run.) Tôi là người thấy chú tôi đầu tiên...',
+   look:{skin:'#e6c8a8',hair:'#120c08',cloth:'#e8e0cc',top:'suit',st:'slick',acc:[],br:'M45 51q6-2 11 1M64 52q5-3 11-1',lip:'#8e5a4a'},
+   topics:[{id:'q1',q:'Anh ở đâu tối nay?',a:'Đánh bài tứ sắc dưới toa hạng ba. Thua gần hết tiền.'},
+    {id:'q2',q:'Anh phát hiện thi thể lúc nào?',a:'Hơn 11 giờ tôi lên xin chú tiền, gõ cửa không ai mở. Nhờ ông Sáu mở khóa thì thấy chú nằm đó.'},
+    {id:'q3',q:'Chú anh có thù oán với ai?',a:'Làm ăn thì thù đầy. Có vụ năm 1921 ở Quảng Ngãi, chú siết ruộng một nhà họ Phan, ông chủ nhà uất mà chết. Chú không bao giờ nhắc lại.',gives:'t_debt'}],
+   claims:[{id:'k1',after:'q1',t:'"Từ 10 giờ tôi không rời toa hạng ba."'}]},
+  lefevre:{n:'Henri Lefèvre',r:'Kỹ sư hỏa xa, 45 tuổi',bg:'#1f2a3a',hi:'(Ông kỹ sư lau kính, nói tiếng Anh pha giọng Pháp.) Một người Mỹ ở đây? Tôi sẵn lòng hợp tác.',
+   look:{skin:'#f0cdb3',hair:'#b08a4a',cloth:'#3a3a3a',top:'suit',st:'slick',acc:['mustache','glasses'],br:'M45 52h11M64 52h11',lip:'#a0605a'},
+   topics:[{id:'q1',q:'Ông ở đâu tối nay?',a:'Ở đầu máy với thợ máy. Nồi hơi trục trặc từ lúc rời Tourane.'},
+    {id:'q2',q:'Ông quen ông Hứa?',a:'Ông ta muốn thuê toa riêng chở tơ lụa. Tôi từ chối. Có to tiếng, nhưng đó là chuyện làm ăn.'}],
+   claims:[{id:'e1',after:'q1',t:'"Tôi ở đầu máy từ 10 rưỡi."'}]}},
+ deds:[{id:'d1',p:['t_order','t_doctor'],t:'Rượu được mang tới lúc 22:40, ông Hứa chết ngay sau đó. Chất độc nằm trong chai rượu.'},
+  {id:'d2',p:['t_glass','t_poison'],t:'Lớp cặn trắng trong ly giống hệt bột trong hộp thuốc chuột ở buồng trưởng toa.'},
+  {id:'d3',p:['t_lock','t_key'],t:'Khoang bị khóa bằng chìa tổng, thứ chỉ ông Sáu giữ.'},
+  {id:'d4',p:['t_letter','t_photo'],t:'Người viết thư là con nhà họ Phan ở Quảng Ngãi, chính là "em Tấn" trong tấm ảnh.'},
+  {id:'d5',p:['t_letter','t_debt'],t:'Lá thư nhắc tới vụ siết ruộng năm 1921. Kẻ viết thư muốn trả thù.'},
+  {id:'d6',p:['t_cards','t_doctor'],t:'Khải ngồi đánh bài suốt khung giờ ông Hứa chết.'},
+  {id:'d7',p:['t_program','t_doctor'],t:'Hélène đang hát trước cả toa ăn khi ông Hứa chết.'},
+  {id:'d8',p:['t_stoker','t_doctor'],t:'Kỹ sư Lefèvre ở đầu máy suốt. Còn ông Sáu lên đó để phi tang giấy tờ.'}],
+ motives:[{id:'jealous',n:'Ghen tuông, tình ái'},{id:'heir',n:'Tranh giành gia tài'},{id:'business',n:'Xích mích làm ăn'},{id:'revenge',n:'Trả mối thù cũ của gia đình'}],
+ key:['t_order','t_poison','t_photo','t_stoker','t_key','t_letter'],
+ truth:'Trưởng toa Sáu Tấn thật ra là Phan Văn Tấn, con trai một nông dân Quảng Ngãi bị ông Hứa siết ruộng năm 1921 và uất ức qua đời. Mười lăm năm sau, ông gặp lại kẻ thù trên chính chuyến tàu mình phụ trách. Ông gửi thư nặc danh, rồi tự tay mang chai Martell đã trộn thuốc chuột tới khoang số 3 lúc 22:40. Khi ông Hứa gục xuống, ông dùng chìa tổng khóa cửa khoang từ bên ngoài, rồi lên đầu máy đốt giấy tờ mang tên thật của mình.',
+ ends:{win:['Trưởng toa đầu độc nhà buôn Chợ Lớn để trả mối thù 15 năm','Trước tấm ảnh cũ và lời khai của thợ đốt lò, ông Sáu Tấn ngồi sụp xuống: "Tôi chờ ngày này mười lăm năm." Khi tàu vào ga Diêu Trì, cảnh sát chỉ còn việc còng tay. Còn nhà báo Mỹ giúp phá án thì không ai tìm thấy nữa.'],
+  weak:['Án mạng trên tàu xuyên Đông Dương: nghi phạm được thả vì thiếu chứng cứ','Ông Sáu Tấn bị giữ lại ở Diêu Trì nhưng hồ sơ quá mỏng. Ba ngày sau ông được thả và biến mất khỏi ngành hỏa xa.'],
+  oan:['Bắt nhầm người trên chuyến tàu lịch sử?','{name} bị cảnh sát Pháp giải xuống ở Diêu Trì. Một tháng sau, một tấm ảnh cũ tìm thấy trong buồng trưởng toa khiến vụ án phải mở lại.'],
+  dawn:['Án mạng trên chuyến tàu xuyên Đông Dương đầu tiên chưa có lời giải','Tàu vào ga Diêu Trì trong sương sớm. Cảnh sát Pháp nhận một hồ sơ dang dở, còn hung thủ thì lẫn vào dòng hành khách xuống ga.']}});
+
+/* ---------- Chương 1 · San Francisco 01/1961 ---------- */
+CASES.push({id:'sf',ver:'1',fp:1,amb:'fog',tut:1,mayaTag:'MAYA COLE · ĐANG Ở CẠNH TÔI',mayaTitle:'Hỏi ý Maya',
+ tag:'CHƯƠNG 1 · 01/1961',title:'Đêm sau tang lễ',era:'past',year:'1961',place:'Nob Hill, San Francisco, Mỹ',blurb:'Chiều nay chúng tôi chôn ông nội. Đến nửa đêm, luật sư giữ di chúc của ông chết trong thư phòng.',diff:'Dễ',cover:'sfstudy',
+ start:0,end:360,deadline:'06:00',sealCost:20,culprit:'eleanor',motive:'inherit',need:2,paper:'The Bay Herald',
+ intro:{tag:'00:00 · NOB HILL, SAN FRANCISCO · THÁNG 1/1961',p:['Chiều nay chúng tôi vừa chôn ông nội Walter Cole. Đến nửa đêm, căn nhà gỗ trên đồi Nob Hill có thêm một người chết: <b>Harold Benton</b>, luật sư giữ di chúc của ông, gục trong thư phòng lúc 23:40.','Thanh tra Riley, bạn cũ của ông nội, cho tôi điều tra đến <b>6 giờ sáng</b> trước khi đội trọng án tới. Maya, em gái tôi, đứng ngay cạnh. "Anh từng làm điều tra cho quân đội mà," nó nói. "Em sẽ đi cùng anh."'],
+  seal:['Giữ mọi người ở phòng khách, khóa các phòng','Mất 20 phút, nhưng không ai kịp động vào đồ đạc.'],rush:['Vào thẳng thư phòng','Không mất thời gian, nhưng ai đó có thể kịp phi tang.']},
+ vanish:{id:'b_gloves',at:60,gone:'Trên kệ ở lối vào giờ trống trơn. Lúc nãy ở đây có một đôi găng tay, ai đó đã mang đi mất.'},
+ hg:{room:'sfstudy',v:2,hx:200,hy:180,t:'Trong ngăn kéo có phong bì đề "Cho Nathan". Bên trong là chiếc đồng hồ quả quýt của ông, mặt kính nứt hình chữ Y. Kẹp sau mặt đồng hồ là một mẩu giấy gấp tư: "Đồng hồ cát đã chảy hết. Ông biết quá nhiều, Walter. — HOURGLASS". Ông nội tôi thật sự chết vì đau tim sao?'},
+ hints:[{c:'b_riley',t:'Anh hỏi thanh tra Riley giờ chết chưa? Có giờ chết rồi mới loại được người có chứng cứ ngoại phạm.'},
+  {c:'b_will',t:'Lò sưởi trong thư phòng vẫn còn ấm. Ai lại đốt lửa ngay lúc có án mạng nhỉ?'},
+  {c:'b_book',t:'Luật sư nào cũng có sổ hẹn. Ông Benton hẹn ai tối nay?'},
+  {c:'b_heels',t:'Chị Lucia ở dưới bếp cả tối. Anh thử hỏi chị có nghe thấy gì không.'},
+  {c:'b_gloves',t:'Muội than dính vào đâu là khó giặt lắm. Anh xem kệ ở lối vào chưa?'},
+  {t:'Em nghĩ anh đủ manh mối rồi đó. Nhớ chọn đúng động cơ, và nộp những bằng chứng chỉ thẳng vào một người.'}],
+ order:['sfstudy','sfliving','sfkitchen','sfgreen','sfporch'],
+ rooms:{sfstudy:{n:'Thư phòng của ông nội',s:'Thư phòng',no:'01',d:'Mùi thuốc lá tẩu của ông vẫn còn vương. Benton gục bên bàn làm việc, lò sưởi vẫn âm ỉ cháy.'},
+  sfliving:{n:'Phòng khách',s:'Phòng khách',no:'02',d:'Bàn tiệc sau tang lễ còn bừa bộn. Tấm ảnh ông nội viền ruy băng đen nhìn xuống cả căn phòng.'},
+  sfkitchen:{n:'Bếp & phòng quản gia',s:'Bếp',no:'03',d:'Chén đĩa chất cao. Cuối bếp là căn phòng nhỏ của chị Lucia, người giúp việc cho ông mười năm nay.'},
+  sfgreen:{n:'Nhà kính',s:'Nhà kính',no:'04',d:'Nơi ông nội trồng lan suốt hai mươi năm. Sương mù phủ trắng những tấm kính.'},
+  sfporch:{n:'Hiên trước & hành lang',s:'Hiên trước',no:'05',d:'Cổng sắt chìm trong sương. Còi báo sương mù từ cầu Golden Gate vọng lại đều đều.'}},
+ clues:{
+  b_book:{room:'sfstudy',v:0,hx:214,hy:136,ic:'note',n:'Sổ hẹn của Benton',t:'Trang hôm nay trong sổ hẹn của Benton: "23:00 – gặp E.C. ở thư phòng, chuyện di chúc mới. Nhẹ nhàng thôi."'},
+  b_chess:{room:'sfstudy',v:0,hx:308,hy:162,ic:'chess',n:'Ván cờ dang dở',t:'Ván cờ cuối cùng giữa ông nội và ông Henry Wong vẫn bày trên bàn. Trên kệ cạnh đó có một khoảng trống: chiếc chặn sách hình con mã, quà ông Wong tặng ông nội, đã không còn ở chỗ cũ.'},
+  b_will:{room:'sfstudy',v:1,hx:180,hy:208,ic:'burnt',n:'Trang di chúc cháy dở',t:'Trong lò sưởi còn một mép giấy chưa cháy hết: "...lập ngày 12/12/1960... để lại căn nhà ở Nob Hill cho hai cháu tôi, Nathan và Maya... 5.000 đô la cho bà Lucia Moretti..."'},
+  b_weapon:{room:'sfstudy',v:1,hx:90,hy:234,ic:'bookend',n:'Chặn sách hình con mã',t:'Chiếc chặn sách bằng đồng hình con mã nằm trên thảm, một góc dính máu. Hung khí đây rồi. Nó nặng, ai cầm cũng đủ sức gây chết người.'},
+  b_pin:{room:'sfstudy',v:1,hx:254,hy:227,ic:'pin',n:'Kẹp tóc ngọc trai',t:'Bên lò sưởi có một chiếc kẹp tóc gắn ngọc trai. Tối nay tôi nhớ đã thấy nó trên mái tóc búi của cô Eleanor.'},
+  b_riley:{room:'sfliving',v:0,hx:280,hy:124,ic:'doc',n:'Nhận định của thanh tra Riley',t:'Thanh tra Riley khám sơ bộ: Benton chết khoảng 23:00 đến 23:30, do một vật nặng đập vào đầu. Không có dấu hiệu vật lộn kéo dài.'},
+  b_gloves:{room:'sfliving',v:1,hx:96,hy:104,ic:'gloves',n:'Găng tay dính muội',t:'Một đôi găng dạ hội trắng trên kệ ở lối vào, đầu ngón dính muội than đen. Loại găng này chỉ phụ nữ mặc đồ dự tiệc mới đeo.'},
+  b_caterer:{room:'sfkitchen',v:0,hx:304,hy:64,ic:'ledger',n:'Bảng giờ của bên tiệc',t:'Bảng giờ của hai người bên dịch vụ tiệc: họ rửa chén cùng chị Lucia trong bếp từ 22:30 đến 23:45, không ai rời đi.'},
+  b_lucia:{room:'sfkitchen',v:1,hx:265,hy:154,ic:'letter',n:'Thư ông nội gửi Lucia',t:'Trên tủ đầu giường của chị Lucia có lá thư tay của ông nội: "Lucia, tôi sẽ không để chị thiệt thòi. Tôi đã ghi tên chị trong di chúc."'},
+  b_cert:{room:'sfgreen',v:0,hx:180,hy:190,ic:'cert',n:'Bản sao giấy chứng tử',t:'Bản sao giấy chứng tử của ông nội, Dr. Brooks ký: "suy tim". Mặt sau là nét chữ run run của ông: "Nếu tôi chết, hãy hỏi chiếc đồng hồ." Chuyện này chắc không dính tới vụ đêm nay... nhưng tôi sẽ nhớ.'},
+  b_taxi:{room:'sfporch',v:0,hx:201,hy:236,ic:'ticket',n:'Biên lai taxi',t:'Trên bậc thềm ướt có một biên lai taxi Yellow Cab: "22:55 – Nob Hill → Grant Avenue, Chinatown". Ký tên: H. Wong.'},
+  b_phone:{room:'sfporch',v:1,hx:201,hy:144,ic:'phone2',n:'Ghi chú cuộc gọi',t:'Tờ giấy ghi cạnh máy điện thoại hành lang: bệnh viện St. Mary gọi Dr. Brooks lúc 23:05. Tổng đài viên xác nhận cuộc gọi kéo dài đến 23:35.'},
+  b_heels:{hidden:1,ic:'shoes',n:'Lời chị Lucia',t:'Chị Lucia kể: khoảng 23:15, chị nghe cửa thư phòng đóng sầm, rồi tiếng giày cao gót đi lên cầu thang. Tối nay chỉ có hai người đi giày cao gót: chị và cô Eleanor.'}},
+ suspects:{
+  eleanor:{n:'Eleanor Cole',r:'Cô ruột của tôi, 52 tuổi',bg:'#2a2a3a',hi:'(Cô Eleanor ngồi thẳng lưng, chiếc nhẫn đen trên tay.) Cháu muốn hỏi gì thì hỏi, Nathan. Cô mệt rồi.',
+   look:{skin:'#f2dcc8',hair:'#8a7a6a',cloth:'#1a1a1e',top:'gown',st:'bun',acc:['pearls','earrings'],br:'M45 52h11M64 52h11',lip:'#8c3b45'},
+   topics:[{id:'q1',q:'Cô ở đâu từ 11 giờ?',a:'Cô lên phòng nghỉ từ 10 rưỡi. Một ngày chôn cha đã đủ mệt rồi.'},
+    {id:'q2',q:'Tối nay cô nói chuyện gì với ông Benton?',a:'Chuyện đám tang, chuyện thời tiết. Ông ta là luật sư của cha cô, không phải của cô.'},
+    {id:'q3',q:'Ông nội có lập di chúc mới không?',req:'b_will',a:'Di chúc mới nào? Cha cô lập di chúc từ năm 1950, để căn nhà này lại cho cô.'}],
+   claims:[{id:'e1',after:'q1',t:'"Từ 10 rưỡi cô không xuống lầu."',ref:['b_pin','b_heels'],rev:'Được rồi, cô có xuống... Benton hẹn cô. Ông ta bảo cha đã đổi di chúc. Cô chỉ muốn xem tận mắt.'},
+    {id:'e2',after:'q2',t:'"Cô không hẹn gặp ông Benton."',ref:['b_book'],rev:'Phải, 11 giờ. Ông ta muốn báo trước cho cô, "cho đỡ sốc". Cô không cần ai thương hại.'},
+    {id:'e3',after:'q3',t:'"Cô không biết gì về di chúc mới."',ref:['b_will','b_gloves'],rev:'(Cô Eleanor nhìn đôi găng dính muội rất lâu.) Ba mươi năm cô chăm cha. Vậy mà ông ấy để căn nhà lại cho hai đứa cháu chỉ về thăm mỗi dịp Giáng sinh...'}]},
+  lucia:{n:'Lucia Moretti',r:'Quản gia, 34 tuổi',bg:'#3a2414',hi:'(Chị Lucia vò chiếc tạp dề, mắt đỏ hoe.) Ông chủ đối xử với tôi như con. Tôi sẽ nói hết, thưa cậu Nathan.',
+   look:{skin:'#e6c09a',hair:'#1a1210',cloth:'#2a2a3a',top:'smock',st:'bun',acc:['earrings','tears'],br:'M45 52q6-4 11-1M64 51q5-3 11 1',lip:'#a0504a'},
+   topics:[{id:'q1',q:'Chị ở đâu từ 11 giờ?',a:'Trong bếp, rửa chén với hai người bên dịch vụ tiệc đến gần 12 giờ.'},
+    {id:'q2',q:'Chị có nghe thấy gì không?',a:'Khoảng 11 giờ 15, tôi nghe cửa thư phòng đóng sầm, rồi tiếng giày cao gót đi lên cầu thang. Tối nay chỉ có hai người đi giày cao gót: tôi, và cô Eleanor.',gives:'b_heels'},
+    {id:'q3',q:'Ông nội có hứa gì với chị không?',a:'Không... ông chủ chưa từng hứa gì với tôi.'}],
+   claims:[{id:'l1',after:'q3',t:'"Ông chủ chưa từng hứa gì với tôi."',ref:['b_lucia'],rev:'Ông có viết thư hứa... Tôi xấu hổ nên không dám nói. Nhưng tôi ở trong bếp cả buổi, hai người kia làm chứng cho tôi.'}]},
+  brooks:{n:'Dr. Samuel Brooks',r:'Bác sĩ riêng của ông nội, 61 tuổi',bg:'#1f2a3a',hi:'(Dr. Brooks tháo kính, lau chậm rãi.) Walter là bạn tôi bốn mươi năm. Tôi giúp được gì?',
+   look:{skin:'#5a3a26',hair:'#b8b8b0',cloth:'#2a2a2a',top:'vest',st:'grey',acc:['glasses','mustache'],br:'M45 53q5-2 11 0M64 53q6-2 11 0',lip:'#4a2a1e'},
+   topics:[{id:'q1',q:'Ông ở đâu từ 11 giờ?',a:'Nghe điện thoại ở hành lang. Bệnh viện gọi về một ca cấp cứu, gần nửa tiếng.'},
+    {id:'q2',q:'Ông nội tôi mất vì bệnh gì?',a:'Suy tim. Ông ấy yếu từ lâu rồi.'},
+    {id:'q3',q:'"Nếu tôi chết, hãy hỏi chiếc đồng hồ." Ông biết câu này không?',req:'b_cert',a:'(Ông im lặng một lúc.) Walter có những bí mật từ thời chiến mà tôi không được biết. Cậu hãy giữ chiếc đồng hồ đó cẩn thận.'}],
+   claims:[{id:'b1',after:'q1',t:'"Từ 11 giờ tôi ở bên máy điện thoại."'}]},
+  henry:{n:'Henry Wong',r:'Chủ tiệm đồ cổ ở Chinatown, 45 tuổi',bg:'#1a2a24',hi:'(Ông Wong cầm chiếc mũ phớt, giọng trầm.) Walter là bạn cờ của tôi hai mươi năm. Tôi muốn biết chuyện gì đã xảy ra.',
+   look:{skin:'#e6c8a8',hair:'#1a1a1a',cloth:'#2a3a3a',top:'suit',tie:'#5a1a24',st:'slick',acc:['glasses'],br:'M45 52h11M64 52h11',lip:'#8a5a4a'},
+   topics:[{id:'q1',q:'Ông về lúc mấy giờ?',a:'Khoảng 10 rưỡi. Tôi không thích tiệc tùng.'},
+    {id:'q2',q:'Ông và ông nội tôi chơi cờ lâu chưa?',a:'Hai mươi năm. Ván cuối vẫn còn trên bàn. Ông ấy đi nước mã... rồi không bao giờ đi tiếp.'}],
+   claims:[{id:'h1',after:'q1',t:'"Tôi về lúc 10 rưỡi."',ref:['b_taxi'],rev:'Tôi ở lại nói chuyện với luật sư Benton về bộ sưu tập ngọc của Walter. Tôi về lúc 11 giờ kém năm. Khi đó ông ta vẫn còn sống.'}]}},
+ deds:[{id:'d1',p:['b_weapon','b_chess'],t:'Hung khí là chiếc chặn sách hình con mã. Ai đó muốn tôi nghĩ ngay tới người bạn cờ của ông nội.'},
+  {id:'d2',p:['b_taxi','b_riley'],t:'Ông Wong lên taxi lúc 22:55, trước khung giờ tử vong.'},
+  {id:'d3',p:['b_phone','b_riley'],t:'Dr. Brooks nghe điện thoại suốt khung giờ tử vong.'},
+  {id:'d4',p:['b_caterer','b_riley'],t:'Chị Lucia rửa chén cùng hai người làm chứng suốt khung giờ tử vong.'},
+  {id:'d5',p:['b_book','b_heels'],t:'Benton hẹn "E.C." lúc 23:00. Tiếng giày cao gót lên lầu lúc 23:15 không phải của chị Lucia.'},
+  {id:'d6',p:['b_will','b_gloves'],t:'Muội than trên đôi găng: người đốt bản di chúc mới chính là chủ đôi găng.'},
+  {id:'d7',p:['b_will','b_lucia'],t:'Di chúc mới có phần cho chị Lucia. Chị không có lý do gì để đốt nó.'},
+  {id:'d8',p:['b_pin','b_heels'],t:'Kẹp tóc ngọc trai bên lò sưởi và tiếng giày cao gót lúc 23:15 cùng chỉ về một người phụ nữ.'}],
+ motives:[{id:'inherit',n:'Mất quyền thừa kế căn nhà vì di chúc mới'},{id:'wages',n:'Uất ức vì bị bạc đãi nhiều năm'},{id:'collection',n:'Tranh chấp mua bán bộ sưu tập ngọc'},{id:'cover',n:'Che giấu sai sót khi chữa bệnh'}],
+ key:['b_will','b_gloves','b_pin','b_book','b_heels'],
+ truth:'Tháng 12/1960, ông nội lập di chúc mới: để căn nhà ở Nob Hill cho Nathan và Maya, 5.000 đô la cho chị Lucia. Tối tang lễ, luật sư Benton hẹn cô Eleanor lúc 23:00 ở thư phòng để báo trước. Cô đòi xem bản di chúc rồi ném nó vào lò sưởi. Benton cúi xuống giằng lại, cô vớ chiếc chặn sách hình con mã đánh ông. Cô đứng đốt nốt bản di chúc, đôi găng dính muội than, chiếc kẹp tóc rơi bên lò sưởi. Lúc 23:15, tiếng giày cao gót của cô lên cầu thang lọt vào tai chị Lucia.',
+ ends:{win:['Án mạng ở Nob Hill: con gái người quá cố hủy di chúc, ra tay với luật sư','Trước đôi găng dính muội và trang di chúc cháy dở, cô Eleanor tháo chiếc nhẫn tang: "Ba mươi năm. Ba mươi năm cô ở lại căn nhà này." Thanh tra Riley vỗ vai tôi. "Walter sẽ tự hào về cậu." Trong túi áo, chiếc đồng hồ của ông nội vẫn đang chạy.'],
+  weak:['Vụ Nob Hill: con gái người quá cố được thả vì thiếu chứng cứ','Cô Eleanor bị đưa về đồn thẩm vấn, nhưng luật sư của cô chỉ ra hồ sơ toàn chứng cứ gián tiếp. Bản di chúc mới đã thành tro, và căn nhà Nob Hill vẫn thuộc về cô.'],
+  oan:['Bắt nhầm người trong vụ án đêm tang lễ ở Nob Hill?','{name} bị đội trọng án đưa đi lúc bình minh. Một tuần sau, mảnh di chúc cháy dở được giám định và vụ án phải mở lại.'],
+  dawn:['Luật sư chết bí ẩn sau tang lễ ở Nob Hill','Sáu giờ sáng, đội trọng án tới và nhận một hồ sơ dang dở. Bản di chúc cũ năm 1950 được đọc lên, và căn nhà về tay cô Eleanor.']}});
+
+/* ---------- Bản đồ hành trình ---------- */
+const CHAPTERS=[
+ {n:'Chương 1',t:'Mùa xuân 1961',c:[['sf','San Francisco','01/1961','Đêm sau tang lễ'],['paris61','Paris','03/1961','Đêm jazz ở Saint-Germain'],['orient','Orient Express','05/1961','Chuyến tàu Istanbul – Vienna',1]]},
+ {n:'Chương 2',t:'Bức tường',c:[['cairo61','Cairo','06/1961','Lời nguyền Saqqara'],['london','London','07/1961','Sương mù ở Soho'],['berlin','Berlin','08/1961','Đêm Bức tường được dựng',1]]},
+ {n:'Chương 3',t:'Mùa đông',c:[['dalat61','Đà Lạt','12/1961','Đêm sương ở Đồi Thông'],['otaru62','Otaru','01/1962','Bão tuyết ở Otaru'],['nyc62','New York','05/1962','Ngày thị trường sụp đổ',1]]},
+ {n:'Chương 4',t:'Bờ vực',c:[['antarctic','Nam Cực','07/1962','Đêm địa cực'],['tokyo','Tokyo','08/1962','Đêm trước giờ lên sóng'],['havana','Havana','10/1962','Mười ba ngày',1]]}
+];
+
 /* ---------- portraits ---------- */
 function face(L){
   if(L.orb)return `<circle cx="60" cy="66" r="52" fill="url(#glowc)"/><circle cx="60" cy="66" r="30" fill="#0b2a3a" stroke="#3fd0e0" stroke-width="3"/><circle cx="60" cy="66" r="22" fill="none" stroke="#3fd0e0" stroke-dasharray="4 4" opacity=".7"/><circle cx="60" cy="66" r="11" fill="#3fd0e0"/><circle cx="56" cy="62" r="3" fill="#fff"/><path d="M20 128h80M30 136h60" stroke="#3fd0e0" opacity=".4"/>`;
@@ -1289,27 +1599,76 @@ function face(L){
   if(A.includes('visor'))over+=`<rect x="39" y="55" width="42" height="12" rx="6" fill="#ff4fa0" opacity=".5"/><rect x="39" y="55" width="42" height="12" rx="6" fill="none" stroke="#ff4fa0"/>`;
   if(A.includes('cap'))over+=`<path d="M36 44c0-12 10-18 24-18s24 6 24 18z" fill="#1d2b33"/><rect x="33" y="42" width="54" height="6" rx="2" fill="#111"/><rect x="54" y="32" width="12" height="5" fill="#b08a4a"/>`;
   if(A.includes('flower'))over+=`<circle cx="74" cy="28" r="6" fill="#e04a5a"/><circle cx="74" cy="28" r="2.2" fill="#ffd89a"/>`;
-  return `${back}${top}<path d="M52 86h16v20c-4 4-12 4-16 0z" fill="${L.skin}"/><path d="M52 92h16v4c-6 3-10 3-16 0z" fill="#000" opacity=".12"/>${after}<ellipse cx="39" cy="64" rx="4" ry="6" fill="${L.skin}"/><ellipse cx="81" cy="64" rx="4" ry="6" fill="${L.skin}"/><ellipse cx="60" cy="62" rx="21" ry="26" fill="${L.skin}"/><path d="M42 74q18 20 36 0" fill="#000" opacity=".06"/><path d="${L.br}" stroke="${st==='grey'?'#7a7a72':(['#b08a4a','#c9b07a','#e0c890','#c9a060'].includes(H)?'#8a6a35':(H==='#d14a9a'?'#6a2a4a':'#1d1410'))}" stroke-width="2.6" fill="none" stroke-linecap="round"/>${eyes}<path d="M60 65q-3 7 0 9" stroke="#000" stroke-opacity=".25" stroke-width="1.6" fill="none"/><path d="M54 80q6 ${fr} 12 0" stroke="${L.lip}" stroke-width="${L.lw||2.4}" fill="none" stroke-linecap="round"/>${acc}${front}${over}`;
+  return `${back}${top}<path d="M52 86h16v20c-4 4-12 4-16 0z" fill="${L.skin}"/><path d="M52 92h16v4c-6 3-10 3-16 0z" fill="#000" opacity=".12"/>${after}<ellipse cx="39" cy="64" rx="4" ry="6" fill="${L.skin}"/><ellipse cx="81" cy="64" rx="4" ry="6" fill="${L.skin}"/><ellipse cx="60" cy="62" rx="21" ry="26" fill="${L.skin}"/><path d="M42 74q18 20 36 0" fill="#000" opacity=".06"/><g class="brw"><path d="${L.br}" stroke="${st==='grey'?'#7a7a72':(['#b08a4a','#c9b07a','#e0c890','#c9a060'].includes(H)?'#8a6a35':(H==='#d14a9a'?'#6a2a4a':'#1d1410'))}" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><g class="eye">${eyes}</g><path d="M60 65q-3 7 0 9" stroke="#000" stroke-opacity=".25" stroke-width="1.6" fill="none"/><g class="mth"><path d="M54 80q6 ${fr} 12 0" stroke="${L.lip}" stroke-width="${L.lw||2.4}" fill="none" stroke-linecap="round"/></g>${acc}${front}${over}`;
 }
 const port=(k,vb='0 0 120 140')=>`<svg viewBox="${vb}" aria-hidden="true">${face(C.suspects[k].look)}</svg>`;
+const portL=(L,vb='0 0 120 140')=>`<svg viewBox="${vb}" aria-hidden="true">${face(L)}</svg>`;
+const MAYA={skin:'#f2dcc8',hair:'#6a3a1a',cloth:'#2f5a8a',top:'sweater',st:'ponytail',acc:['glasses'],br:'M45 52q6-3 11 0M64 52q5-3 11 0',lip:'#b0606a'};
+let SAYO=null,SUPPRESS=0;
+/* ---------- sound (WebAudio, generated) ---------- */
+const SND={on:true,ctx:null,iv:[],rum:null,key:''};
+try{const v=localStorage.getItem('phaan-snd');if(v!==null)SND.on=v==='1'}catch(e){}
+function au(){if(!SND.on)return null;if(!SND.ctx){try{SND.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(SND.ctx.state==='suspended')SND.ctx.resume();return SND.ctx}
+function tone(f,d,type='sine',v=.15,when=0,slide){const a=au();if(!a)return;const t=a.currentTime+when;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05)}
+let NB=null;function nbuf(a){if(!NB){NB=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const ch=NB.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1}return NB}
+function noise(d,v=.2,ft='highpass',fq=2000,when=0){const a=au();if(!a)return;const t=a.currentTime+when;const s=a.createBufferSource();s.buffer=nbuf(a);const f=a.createBiquadFilter();f.type=ft;f.frequency.value=fq;const g=a.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(f).connect(g).connect(a.destination);s.start(t,Math.random());s.stop(t+d+.05)}
+const sfx={type:()=>tone(1500+Math.random()*600,.018,'square',.02),stamp:()=>{tone(120,.4,'sine',.55,0,40);noise(.3,.35,'lowpass',500)},pick:()=>{noise(.2,.14,'bandpass',2600);tone(880,.12,'triangle',.05,.05)},pin:()=>{tone(1900,.07,'triangle',.12);tone(2600,.06,'triangle',.08,.06)},wrong:()=>tone(150,.4,'sawtooth',.07,0,90),tick:()=>noise(.025,.18,'highpass',5000),whoosh:()=>noise(.35,.09,'bandpass',700),chime:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.7,'sine',.07,i*.13)),step:()=>{noise(.08,.12,'lowpass',300);noise(.08,.1,'lowpass',300,.28)}};
+function ambStop(){SND.iv.forEach(clearInterval);SND.iv=[];if(SND.rum){try{SND.rum.stop()}catch(e){}SND.rum=null}SND.key=''}
+function ambStart(){
+  const a=au();if(!a||!C){ambStop();return}const key=C.id;if(SND.key===key)return;ambStop();SND.key=key;
+  const s=a.createBufferSource();s.buffer=nbuf(a);s.loop=true;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=C.amb==='train'?220:140;const g=a.createGain();g.gain.value=C.amb==='train'?.07:.025;s.connect(f).connect(g).connect(a.destination);s.start();SND.rum=s;
+  if(C.amb==='fog'){SND.iv.push(setInterval(()=>{if(SND.on){tone(98,2.6,'sawtooth',.025,0,90);tone(73,2.6,'sine',.05,0,70)}},15000));setTimeout(()=>{if(SND.on&&SND.key===key)tone(98,2.6,'sawtooth',.025,0,90)},2500)}
+  if(C.amb==='train'){let n=0;SND.iv.push(setInterval(()=>{if(!SND.on)return;noise(.05,.16,'bandpass',1400);noise(.05,.12,'bandpass',1200,.14);if(++n%16==0)tone(392,1.2,'triangle',.025,0,370)},780))}
+  const CH=C.amb==='train'?[[220,261.6,329.6,392],[174.6,220,261.6,349.2],[164.8,207.7,246.9,329.6],[220,261.6,329.6,440]]:[[196,233,293.7],[174.6,220,261.6],[155.6,196,233],[174.6,220,261.6]];
+  let ci=0;const play=()=>{if(!SND.on)return;CH[ci%CH.length].forEach((fq,i)=>tone(fq,1.6,'triangle',.022,i*.32));ci++};play();SND.iv.push(setInterval(play,2600));
+  SND.iv.push(setInterval(()=>{if(SND.on&&S&&!S.ended&&S.t>=C.end-60)sfx.tick()},1000));
+}
+function typeInto(el,txt,who){if(!el)return;let i=0;el.textContent='';if(who)who.classList.add('talk');const iv=setInterval(()=>{if(!document.body.contains(el)){clearInterval(iv);return}i+=2;el.textContent=txt.slice(0,i);if(i%6==0)sfx.type();if(i>=txt.length){clearInterval(iv);if(who)who.classList.remove('talk')}},22)}
+/* ---------- first-person stage ---------- */
+const TILT={x:0,y:0,tx:0,ty:0,raf:0,perm:false};
+function tiltLoop(){TILT.raf=0;const st=document.querySelector('.vp svg');if(!st)return;TILT.x+=(TILT.tx-TILT.x)*.08;TILT.y+=(TILT.ty-TILT.y)*.08;st.querySelectorAll('.ly').forEach(g=>{const d=+g.dataset.d;g.setAttribute('transform',`translate(${(-TILT.x*16*d).toFixed(2)} ${(-TILT.y*9*d).toFixed(2)})`)});TILT.raf=requestAnimationFrame(tiltLoop)}
+function askTilt(){if(TILT.perm)return;TILT.perm=true;try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}}
+addEventListener('deviceorientation',ev=>{if(ev.gamma==null)return;TILT.tx=Math.max(-1,Math.min(1,ev.gamma/22));TILT.ty=Math.max(-1,Math.min(1,((ev.beta||45)-45)/25))});
+function sceneFP(){
+  const R=C.rooms[S.room],vs=VIEWS[S.room],vi=Math.min(S.view[S.room]||0,vs.length-1),V=vs[vi],ids=roomClues(S.room);
+  const chips=C.order.map(r=>`<button type="button" data-go="${r}" aria-pressed="${r===S.room}">${C.rooms[r].s}<span class="dots">${roomClues(r).map(id=>`<i class="${has(id)?'f':''}"></i>`).join('')}</span></button>`).join('')+`<button type="button" class="map" id="openmap">Sơ đồ</button>`;
+  const hs=ids.filter(id=>(C.clues[id].v||0)===vi).map(id=>{const c=C.clues[id];
+    if(has(id))return `<g class="pin" transform="translate(${c.hx} ${c.hy})"><circle r="8"/><path d="M-3.5 0l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none"/></g>`;
+    if(gone(id))return '';
+    return `<g class="hs" data-look="${id}" tabindex="0" role="button" aria-label="Soi kỹ chỗ này" transform="translate(${c.hx} ${c.hy})"><circle class="ring" r="16"/><circle class="dot" r="4"/></g>`}).join('')
+    +(C.hg&&C.hg.room===S.room&&C.hg.v===vi&&!S.hg?`<g class="hs gold" data-hg="1" tabindex="0" role="button" aria-label="Một thứ lấp lánh" transform="translate(${C.hg.hx} ${C.hg.hy})"><circle class="ring" r="13"/><circle class="dot" r="3"/></g>`:'');
+  const vleft=vs.reduce((n,_,j)=>n+ids.filter(id=>(C.clues[id].v||0)===j&&!has(id)&&!gone(id)).length,0);
+  const others=vs.map((_,j)=>j!==vi&&ids.some(id=>(C.clues[id].v||0)===j&&!has(id)&&!gone(id))).map(b=>b?1:0);
+  const found=ids.filter(has),vg=ids.some(gone);
+  return `<div class="strip" id="strip">${chips}</div>
+  <div class="stage fp"><div class="vp" id="vp"><svg class="art${TURN?' t'+(TURN>0?'r':'l'):''}" viewBox="0 0 360 300" role="img" aria-label="${R.n}, ${V.n}">${V.l.map(([d,f])=>`<g class="ly" data-d="${d}">${f()}</g>`).join('')}<g class="ly" data-d=".6">${hs}</g><rect width="360" height="300" fill="url(#vig)" pointer-events="none"/><rect width="360" height="300" filter="url(#grain)" pointer-events="none"/></svg><div class="flash"></div>
+  ${vs.length>1?`<button type="button" class="nav l" data-turn="-1" aria-label="Quay trái">‹${others[(vi-1+vs.length)%vs.length]?'<i></i>':''}</button><button type="button" class="nav r" data-turn="1" aria-label="Quay phải">›${others[(vi+1)%vs.length]?'<i></i>':''}</button><div class="vdots">${vs.map((v,j)=>`<i class="${j===vi?'on':''}"></i>`).join('')}</div>`:''}</div>
+  <div class="cap"><span class="mono">PHÒNG ${R.no} · HƯỚNG NHÌN: ${V.n.toUpperCase()}</span><h2>${R.n}</h2></div></div>
+  <div class="pad"><p class="desc">${R.d}</p>
+  ${vleft?`<div class="hint"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="10" fill="none" stroke="#ffd89a" stroke-width="2"/><circle cx="13" cy="13" r="3.5" fill="#ffd89a"/></svg><span>Còn <b>${vleft} chỗ</b> đáng soi trong phòng này. ${vs.length>1?'Vuốt ngang để quay sang hướng khác. ':''}Mỗi lần soi 10 phút.</span></div>`:''}
+  ${vg?`<div class="gone">${C.vanish.gone}</div>`:''}
+  ${C.hints?`<button type="button" class="mayab" data-maya="1"><span class="mav">${portL(MAYA,'26 30 68 68')}</span><span><b>${C.mayaTitle||'Gọi Maya'}</b><small>${C.mayaTag?'Em gái tôi đi cùng, cho tôi một gợi ý':'Em gái ở tòa báo New York tra hồ sơ giúp'} · 15 phút</small></span></button>`:''}
+  ${found.length?`<div class="lbl"><span class="mono">SỔ TAY CỦA TÔI</span></div>${found.map((id,i)=>`<div class="slip">${pol(id,ROT[i%6])}<div><h3>${C.clues[id].n}</h3><p>${C.clues[id].t}</p></div></div>`).join('')}`:''}</div>`;
+}
+let TURN=0;
 
 /* ---------- state ---------- */
 const $=s=>document.querySelector(s);
 const ROT=[-3,2,-1.5,3,-2,1.5];
 let C=null,S=null,cur=null,eraF='all';
 let tt,typing=null,A={s:'',m:'',e:[]},sheet=null,lastV='';
-const KEY=id=>'phaan-v2-'+id;
+const KEY=id=>'phaan-v2-'+id+((CASES.find(c=>c.id===id)||{}).ver||'');
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let BEST=load('phaan-best-v2',{});
-const fresh=()=>({t:C.start,room:C.order[0],found:[],newc:[],asked:[],ref:[],deds:[],sealed:null,tab:'scene',sus:Object.keys(C.suspects)[0],sel:[],ended:null,seen:[C.order[0]],say:{}});
+const fresh=()=>({t:C.start,room:C.order[0],found:[],newc:[],asked:[],ref:[],deds:[],sealed:null,tab:'scene',sus:Object.keys(C.suspects)[0],sel:[],ended:null,seen:[C.order[0]],say:{},view:{}});
 function openCase(id){
   C=CASES.find(c=>c.id===id);if(!C)return;cur=id;store('phaan-cur',id);
   S=load(KEY(id),null);
   if(!S&&id==='dalat'){const o=load('phaan-doithong-v1',null);if(o&&Array.isArray(o.found))S=o}
   if(!S||!Array.isArray(S.found))S=fresh();
   if(S.asked)S.asked=S.asked.map(a=>a.includes(':')?a:((Object.entries(C.suspects).find(([k,s])=>s.topics.some(t=>t.id===a))||['?'])[0]+':'+a));
-  if(!S.say)S.say={};if(!C.suspects[S.sus])S.sus=Object.keys(C.suspects)[0];
+  if(!S.say)S.say={};if(!S.view)S.view={};if(!C.suspects[S.sus])S.sus=Object.keys(C.suspects)[0];
   A={s:'',m:'',e:[]};sheet=null;lastV='';
 }
 const save=()=>{if(C)store(KEY(C.id),S)};
@@ -1324,21 +1683,40 @@ const roomClues=r=>Object.keys(C.clues).filter(id=>C.clues[id].room===r);
 const refTotal=()=>Object.values(C.suspects).reduce((n,s)=>n+s.claims.filter(c=>c.ref).length,0);
 const totalClues=()=>Object.keys(C.clues).length;
 const pol=(id,rot)=>`<figure class="pol" style="transform:rotate(${rot||0}deg)"><div class="ph"><svg viewBox="0 0 80 60" aria-hidden="true">${IC[C.clues[id].ic]||IC.doc}</svg></div><figcaption>${C.clues[id].n}</figcaption></figure>`;
-const art=r=>`<svg class="art" viewBox="0 0 360 240" aria-hidden="true">${ART[r]()}<rect width="360" height="240" fill="url(#vig)"/></svg>`;
+const art=(r,vb)=>ART[r]?`<svg class="art" viewBox="${vb||'0 0 360 240'}" aria-hidden="true">${ART[r]()}<rect width="360" height="240" fill="url(#vig)"/></svg>`:`<svg class="art" viewBox="${vb?'0 50 360 200':'0 30 360 240'}" aria-hidden="true">${VIEWS[r][0].l.map(([d,f])=>f()).join('')}<rect width="360" height="300" fill="url(#vig)"/></svg>`;
 
 /* ---------- library ---------- */
 function lib(){
   const list=CASES.filter(c=>eraF==='all'||c.era===eraF);
-  return `<div class="pad lib"><span class="mono" style="color:var(--red)">${CASES.length} VỤ ÁN · 3 THỜI ĐẠI</span><h2>Chọn hồ sơ</h2><p class="desc">Mỗi vụ một vùng đất, một thời đại. Hãy phá án trước khi trời sáng.</p>
+  return `<div class="pad lib"><span class="mono" style="color:var(--red)">${CASES.length} VỤ ÁN · 3 THỜI ĐẠI</span><h2>Hồ sơ của Nathan Cole</h2><p class="desc">Chiếc đồng hồ của ông nội đưa tôi tới những đêm án mạng chưa có lời giải, dù là năm 1925 hay 2210.</p><div class="hgc"><svg viewBox="0 0 80 60" aria-hidden="true">${IC.hg}</svg><span>Mảnh đồng hồ cát: <b>${Object.keys(load('phaan-hg',{})).length}/9</b></span></div>
   <div class="tl">${CASES.map(c=>`<button type="button" data-jump="${c.id}" aria-pressed="${eraF==='all'||c.era===eraF}" style="--c:${ERA[c.era].c}"><i></i>${c.year}</button>`).join('')}</div>
   <div class="eras">${[['all','Tất cả'],['past','Quá khứ'],['now','Hiện tại'],['future','Tương lai']].map(([k,n])=>`<button type="button" data-era="${k}" aria-pressed="${eraF===k}">${n}</button>`).join('')}</div>
-  ${list.map(c=>{const saved=load(KEY(c.id),null),b=BEST[c.id];const prog=saved&&saved.sealed!==null&&!saved.ended;const cover=art(c.cover).replace('viewBox="0 0 360 240"','viewBox="0 30 360 170"');
-   return `<button type="button" class="case" data-open="${c.id}" id="case-${c.id}" style="--c:${ERA[c.era].c}">${cover}<span class="era">${ERA[c.era].n.toUpperCase()} · ${c.year}</span>${prog?`<span class="st">ĐANG ĐIỀU TRA · ${fmt(saved.t)}</span>`:''}<div class="ci"><h3>${c.title}</h3><p class="pl">${c.place}</p><p class="bl">${c.blurb}</p><div class="mt"><span>Độ khó: ${c.diff} · ${Object.keys(c.suspects).length} nghi phạm</span>${b!=null?`<b>${'★'.repeat(b)}${'☆'.repeat(3-b)}</b>`:`<span class="go">${prog?'Tiếp tục':'Mở hồ sơ'}</span>`}</div></div></button>`}).join('')}
+  ${list.map(c=>{const saved=load(KEY(c.id),null),b=BEST[c.id];const prog=saved&&saved.sealed!==null&&!saved.ended;const cover=art(c.cover,'0 30 360 170');
+   return `<button type="button" class="case" data-open="${c.id}" id="case-${c.id}" style="--c:${ERA[c.era].c}">${cover}<span class="era">${ERA[c.era].n.toUpperCase()} · ${c.year}</span>${prog?`<span class="st">ĐANG ĐIỀU TRA · ${fmt(saved.t)}</span>`:(c.fp?'<span class="st new">MỚI · GÓC NHÌN THỨ NHẤT</span>':'')}<div class="ci"><h3>${c.title}</h3><p class="pl">${c.place}</p><p class="bl">${c.blurb}</p><div class="mt"><span>Độ khó: ${c.diff} · ${Object.keys(c.suspects).length} nghi phạm</span>${b!=null?`<b>${'★'.repeat(b)}${'☆'.repeat(3-b)}</b>`:`<span class="go">${prog?'Tiếp tục':'Mở hồ sơ'}</span>`}</div></div></button>`}).join('')}
   <p class="desc" style="text-align:center;margin-top:8px">Hồ sơ mới sẽ được bổ sung.</p></div>`;
 }
 
+function mapView(){
+  const built=id=>CASES.find(c=>c.id===id);
+  const st=id=>load(KEY(id),null);
+  const H=Object.keys(load('phaan-hg',{})).length;let open=true;
+  const ch=CHAPTERS.map((C2,ci)=>{
+    const indep=C2.c.filter(x=>!x[4]),indepDone=indep.every(x=>built(x[0])&&(st(x[0])||{}).ended);
+    const nodes=C2.c.map(([id,city,date,title,main])=>{
+      const c=built(id),s=c?st(id):null,b=BEST[id];let cls='',badge='',act='';
+      if(!c){cls='soon';badge='<span class="tag">Sắp ra mắt</span>'}
+      else if(!open||(main&&!indepDone)){cls='lock';badge=`<span class="tag">${!open?'Hoàn thành chương trước để mở':'Chơi xong các vụ khác trong chương để mở'}</span>`}
+      else{act=`data-open="${id}"`;badge=b!=null?`<b class="stars">${'★'.repeat(b)}${'☆'.repeat(3-b)}</b>`:(s&&s.sealed!==null&&!s.ended?`<span class="tag go">Đang điều tra · ${fmt(s.t)}</span>`:'<span class="tag go">Mở hồ sơ</span>')}
+      return `<${act?'button type="button"':'div'} class="node ${cls}${main?' main':''}" ${act}><i class="pinj"></i><div class="nt">${c?`<div class="thumb">${art(c.cover,'0 30 360 170')}</div>`:''}<span class="mono">${date} · ${city.toUpperCase()}${main?' · MẠCH CHÍNH':''}</span><h3>${title}</h3>${badge}</div></${act?'button':'div'}>`}).join('');
+    const out=`<section class="chap${open?'':' locked'}"><div class="ch"><span class="mono">${C2.n.toUpperCase()}</span><h2>${C2.t}</h2></div><div class="jr">${nodes}</div></section>`;
+    const m=C2.c.find(x=>x[4]);open=open&&!!(m&&built(m[0])&&(st(m[0])||{}).ended);return out}).join('');
+  const old=CASES.filter(c=>!CHAPTERS.some(x=>x.c.some(y=>y[0]===c.id)));
+  return `<div class="pad lib"><span class="mono" style="color:var(--red)">1961 – 1962 · 4 CHƯƠNG · 12 VỤ ÁN</span><h2>Hành trình của Nathan Cole</h2><p class="desc">Phóng viên điều tra người Mỹ, cựu điều tra viên quân đội. Đi tới đâu, tôi cũng vấp phải một xác chết, và một mẩu giấy ký tên HOURGLASS.</p><div class="hgc"><svg viewBox="0 0 80 60" aria-hidden="true">${IC.hg}</svg><span>Hồ sơ HOURGLASS: <b>${H}/12</b> mảnh</span></div>${ch}
+  <details class="arch"><summary>Kho lưu trữ: ${old.length} vụ bản thử cũ</summary>${old.map(c=>{const saved=load(KEY(c.id),null),b=BEST[c.id];return `<button type="button" class="case" data-open="${c.id}" style="--c:${ERA[c.era].c}">${art(c.cover,'0 30 360 170')}<span class="era">${c.year}</span><div class="ci"><h3>${c.title}</h3><p class="pl">${c.place}</p><div class="mt"><span>${c.diff}</span>${b!=null?`<b>${'★'.repeat(b)}${'☆'.repeat(3-b)}</b>`:''}</div></div></button>`}).join('')}</details></div>`;
+}
 /* ---------- views ---------- */
 function scene(){
+  if(C.fp)return sceneFP();
   const R=C.rooms[S.room],ids=roomClues(S.room);
   const chips=C.order.map(r=>`<button type="button" data-go="${r}" aria-pressed="${r===S.room}">${C.rooms[r].s}<span class="dots">${roomClues(r).map(id=>`<i class="${has(id)?'f':''}"></i>`).join('')}</span></button>`).join('')+`<button type="button" class="map" id="openmap">Sơ đồ</button>`;
   const hs=ids.map(id=>{const c=C.clues[id];
@@ -1358,12 +1736,13 @@ function scene(){
 function talk(){
   const k=S.sus,s=C.suspects[k];
   const last=S.say[k]?s.topics.find(t=>t.id===S.say[k]):null;
-  const line=last?last.a:s.hi;
+  const ov=SAYO&&SAYO.k===k?SAYO:null;
+  const line=ov?ov.txt:(last?last.a:s.hi);const me=ov?ov.me:(last?last.q:'');
   const open=s.topics.filter(t=>!S.asked.includes(k+':'+t.id)&&(!t.req||has(t.req)));
   const claims=s.claims.filter(c=>(c.after&&S.asked.includes(k+':'+c.after))||(c.afterC&&S.ref.includes(c.afterC)));
   const asked=s.topics.filter(t=>S.asked.includes(k+':'+t.id));
   return `<div class="vn" style="--sbg:${s.bg}"><div class="susr">${Object.keys(C.suspects).map(x=>`<button type="button" data-sus="${x}" aria-pressed="${x===k}" aria-label="${C.suspects[x].n}">${port(x,'26 30 68 68')}</button>`).join('')}</div><div class="who">${port(k)}</div></div>
-  <div class="plate"><div class="nm">${s.n}<small>${s.r}</small></div><div class="box" id="say">${last?'':'<em>'}${typing?'':line}${last?'':'</em>'}</div></div>
+  <div class="plate">${me?`<div class="me"><b>Tôi:</b> ${me}</div>`:''}<div class="nm">${s.n}<small>${s.r}</small></div><div class="box" id="say">${last||ov?'':'<em>'}${typing?'':line}${last||ov?'':'</em>'}</div></div>
   <div class="pad" style="padding-top:4px">
   <div class="qs">${open.map(t=>`<button type="button" data-ask="${t.id}"><span>${t.q}</span><small>5 phút</small></button>`).join('')||'<p class="desc">Hết điều để hỏi. Tìm thêm vật chứng để mở câu hỏi mới.</p>'}</div>
   ${claims.length?`<div class="lbl"><span class="mono">LỜI KHAI ĐÃ GHI</span><small>Thấy mâu thuẫn? Đưa bằng chứng ra.</small></div>${claims.map(c=>{const done=S.ref.includes(c.id);return `<div class="claim${done?' done':''}"><div class="t">${c.t}</div>${done?`<div class="r"><b>${s.n.split(' ').pop()}:</b> ${c.rev}</div>`:`<button type="button" class="btn-red" data-present="${c.id}">Đưa ra bằng chứng · 10 phút</button>`}</div>`}).join('')}`:''}
@@ -1408,12 +1787,18 @@ function drawSheet(){
   const k=sheet.kind,I=C&&C.intro;
   if(k==='intro')sh.innerHTML=`<div class="intro">${art(C.cover)}<div class="txt"><span class="mono" style="color:${ERA[C.era].c}">${I.tag}</span><h2>${C.title}</h2>${I.p.map(x=>`<p>${x}</p>`).join('')}
     <div class="ch"><button type="button" data-seal="1">${I.seal[0]}<small>${I.seal[1]}</small></button><button type="button" data-seal="0">${I.rush[0]}<small>${I.rush[1]}</small></button></div>
-    <button type="button" data-home="1" style="width:100%;margin-top:12px;background:none">Quay lại thư viện hồ sơ</button></div></div>`;
+    <button type="button" data-home="1" style="width:100%;margin-top:12px;background:none">Quay lại bản đồ hành trình</button></div></div>`;
   if(k==='map')sh.innerHTML=`<div class="grab"></div><h2>Sơ đồ hiện trường</h2><p class="desc" style="margin-bottom:12px">Chạm vào nơi muốn tới (5 phút).</p><div class="bp">${bp()}</div>`;
   if(k==='present'){const c=C.suspects[S.sus].claims.find(x=>x.id===sheet.arg);
     sh.innerHTML=`<div class="grab"></div><span class="mono" style="color:var(--red)">ĐỐI CHẤT · 10 PHÚT</span><h2 style="margin-top:4px">Chọn bằng chứng</h2><p style="font:20px/1.25 'Patrick Hand',cursive;color:var(--warm);margin:0 0 16px">${c.t}</p><div class="evg">${S.found.map((id,i)=>`<button type="button" data-use="${id}" style="padding:0;border:0;background:none;min-height:0">${pol(id,ROT[i%6])}</button>`).join('')||'<p class="desc">Chưa có bằng chứng.</p>'}</div><button type="button" style="width:100%;margin-top:18px" data-close="1">Để sau</button>`}
   if(k==='confirm'){const s=C.suspects[A.s];
-    sh.innerHTML=`<div class="grab"></div><span class="mono" style="color:var(--red)">XÁC NHẬN KẾT ÁN</span><div style="display:flex;gap:12px;align-items:center;margin:10px 0"><div style="width:72px;flex:none;border-radius:8px;overflow:hidden;background:${s.bg}">${port(A.s,'10 14 100 100')}</div><div><h2 style="font-size:22px">${s.n}</h2><p class="desc">${C.motives.find(m=>m.id===A.m).n}</p></div></div><p class="desc" style="font-style:normal">Bằng chứng: ${A.e.map(id=>C.clues[id].n).join(', ')}.</p><p style="color:var(--mute);font-size:14px">Không thể rút lại sau khi kết án.</p><div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-close="1" style="flex:1">Xem lại</button><button type="button" class="btn-red" id="final" style="flex:2">Kết án</button></div>`}
+    sh.innerHTML=`<div class="grab"></div><span class="mono" style="color:var(--red)">XÁC NHẬN KẾT ÁN</span><div style="display:flex;gap:12px;align-items:center;margin:10px 0"><div style="width:72px;flex:none;border-radius:8px;overflow:hidden;background:${s.bg}">${port(A.s,'10 14 100 100')}</div><div><h2 style="font-size:22px">${s.n}</h2><p class="desc">${C.motives.find(m=>m.id===A.m).n}</p></div></div><p class="desc" style="font-style:normal">Bằng chứng: ${A.e.map(id=>C.clues[id].n).join(', ')}.</p>${A.e.filter(x=>C.key.includes(x)).length<C.need?`<div class="warnm"><b>Maya nhắn:</b> "Anh chắc chưa? Mấy bằng chứng này hình như chưa chỉ thẳng vào ai cả."</div>`:''}<p style="color:var(--mute);font-size:14px">Không thể rút lại sau khi kết án.</p><div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-close="1" style="flex:1">Xem lại</button><button type="button" class="btn-red" id="final" style="flex:2">Kết án</button></div>`}
+  if(k==='zoom'){const hg=sheet.arg==='hg';const c=hg?{n:'Mảnh giấy đồng hồ cát',ic:'hg',t:C.hg.t}:C.clues[sheet.arg];
+    sh.innerHTML=`<div class="grab"></div><div class="lens" id="lens"><svg viewBox="0 0 80 60" aria-hidden="true">${IC[c.ic]||IC.doc}</svg><div class="beam"></div></div><span class="mono" style="color:${hg?'var(--warm)':'var(--red)'}">${hg?'BÍ ẨN XUYÊN THỜI GIAN':'ĐÃ GHI VÀO SỔ TAY'}</span><h2 style="margin:4px 0 8px">${c.n}</h2><div class="box mono-off" id="zt"></div><button type="button" class="btn-red" style="width:100%;margin-top:14px" data-close="1">Tiếp tục điều tra</button>`;
+    typeInto($('#zt'),c.t)}
+  if(k==='maya'){sh.innerHTML=`<div class="grab"></div><div class="maya"><div class="mav">${portL(MAYA,'26 30 68 68')}</div><div><span class="mono" style="color:var(--warm)">${C.mayaTag||'MAYA COLE · NEW YORK'}</span><h2 style="font-size:22px">${C.mayaTitle||'Gọi về tòa báo'}</h2></div></div><div class="box" id="zt"></div><button type="button" style="width:100%;margin-top:14px" data-close="1">Cảm ơn em</button>`;typeInto($('#zt'),sheet.arg)}
+  if(k==='tut'){const T=[['Nhìn quanh','Vuốt ngang hoặc bấm ‹ › để quay sang hướng khác trong phòng. Nghiêng điện thoại để nhìn sâu hơn.'],['Soi kỹ','Chạm vào điểm sáng để soi vật chứng. Mỗi lần mất 10 phút, mà mình chỉ có đến 6 giờ sáng.'],['Thẩm vấn','Hỏi chuyện từng người. Thấy lời khai mâu thuẫn với vật chứng thì bấm "Đưa ra bằng chứng".'],['Bảng ghim','Nối hai vật chứng liên quan bằng chỉ đỏ để rút ra suy luận.'],['Buộc tội','Chọn hung thủ, động cơ và 3 bằng chứng chỉ thẳng vào người đó. Chỉ có một lần thôi.']];
+    sh.innerHTML=`<div class="grab"></div><div class="maya"><div class="mav">${portL(MAYA,'26 30 68 68')}</div><div><span class="mono" style="color:var(--warm)">MAYA COLE</span><h2 style="font-size:22px">"Để em nhắc anh vài điều"</h2></div></div>${T.map(([a,b],i)=>`<div class="tutr"><b>${i+1}</b><div><h3>${a}</h3><p>${b}</p></div></div>`).join('')}<button type="button" class="btn-red" style="width:100%;margin-top:14px" data-close="1">Bắt đầu điều tra</button>`}
   if(k==='end')sh.innerHTML=ending();
 }
 function bp(){
@@ -1422,31 +1807,41 @@ function bp(){
   const H=8+rows*(Hh+8);
   return `<svg viewBox="0 0 360 ${H}" role="img" aria-label="Sơ đồ">${cells.map(([r,x,y,w,h])=>{const ids=roomClues(r),f=ids.filter(has).length;return `<g class="rm${r===S.room?' on':''}" data-go="${r}" tabindex="0" role="button"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><text x="${x+w/2}" y="${y+h/2}">${C.rooms[r].s}</text><text class="cnt" x="${x+w/2}" y="${y+h/2+17}">${S.seen.includes(r)?f+'/'+ids.length+' vật chứng':'chưa khám'}</text></g>`}).join('')}</svg>`;
 }
+function verdict(){
+  const ok1=S.acc===C.culprit,ok2=S.accM===C.motive,ev=S.accE||[],nk=ev.filter(x=>C.key.includes(x)).length;
+  const mk=b=>`<i class="${b?'ok':'no'}">${b?'✓':'✗'}</i>`;
+  return `<div class="verdict"><span class="mono">HỒ SƠ BUỘC TỘI CỦA TÔI</span>
+  <p>${mk(ok1)} Hung thủ: <b>${C.suspects[S.acc].n}</b></p>
+  ${ok1?`<p>${mk(ok2)} Động cơ: <b>${(C.motives.find(m=>m.id===S.accM)||{}).n||'?'}</b></p>
+  <p>${mk(nk>=C.need)} Bằng chứng then chốt: <b>${nk}</b> (cần ít nhất ${C.need})</p><ul>${ev.map(id=>`<li>${C.clues[id].n}<span class="${C.key.includes(id)?'k':''}">${C.key.includes(id)?'then chốt':'không chỉ ra ai'}</span></li>`).join('')}</ul>
+  <p class="rule">Để kết tội được, cần đúng hung thủ, đúng động cơ và ít nhất ${C.need} bằng chứng chỉ thẳng vào hung thủ.</p>`:''}</div>`;
+}
 function stars(){
   const e=S.ended;if(e==='win')return S.deds.length>=Math.ceil(C.deds.length*.7)&&S.ref.length>=refTotal()-1?3:2;return e==='weak'?1:0;
 }
 function ending(){
   const e=S.ended,star=stars(),E=C.ends[e==='win'?'win':e];
   const p=E[1].replace('{name}',S.acc&&C.suspects[S.acc]?C.suspects[S.acc].n:'');
-  const nx=CASES[(CASES.indexOf(C)+1)%CASES.length];
+  const MO=CHAPTERS.flatMap(x=>x.c.map(y=>y[0])),inMap=MO.includes(C.id),nx=inMap?CASES.find(c=>MO.indexOf(c.id)>MO.indexOf(C.id)&&MO.includes(c.id)):CASES[(CASES.indexOf(C)+1)%CASES.length];
   return `<div class="news"><div class="mast">${C.paper}</div><div class="dt"><span>SỐ ĐẶC BIỆT · ${C.year}</span><span>${fmt(Math.min(S.t,C.end))}</span></div><div class="stars" aria-label="${star} trên 3 sao">${'★'.repeat(star)}${'☆'.repeat(3-star)}</div><h2>${E[0]}</h2><p>${p}</p>
   <div class="stats"><div><b>${S.found.length}/${totalClues()}</b>vật chứng</div><div><b>${S.deds.length}/${C.deds.length}</b>suy luận</div><div><b>${S.ref.length}/${refTotal()}</b>lời khai lật</div><div><b>${fmt(S.t)}</b>kết thúc</div></div>
-  <div class="secret"><span class="mono">HỒ SƠ MẬT · SỰ THẬT</span>${C.truth}</div></div>
-  <button type="button" class="btn-red big" data-open="${nx.id}" data-fresh="1">Vụ tiếp theo: ${nx.title}</button><div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="again" style="flex:1">Chơi lại vụ này</button><button type="button" data-home="1" style="flex:1">Thư viện hồ sơ</button></div>`;
+  ${S.acc?verdict():''}<div class="secret"><span class="mono">HỒ SƠ MẬT · SỰ THẬT</span>${C.truth}</div></div>
+  ${nx?`<button type="button" class="btn-red big" data-open="${nx.id}" data-fresh="1">Vụ tiếp theo: ${nx.title}</button>`:`<button type="button" class="btn-red big" data-home="1">Về bản đồ hành trình</button>`}<div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="again" style="flex:1">Chơi lại vụ này</button><button type="button" data-home="1" style="flex:1">Bản đồ hành trình</button></div>`;
 }
 
 /* ---------- render ---------- */
 const ICO={scene:'<path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm9.5 16-4.6-4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',talk:'<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',board:'<path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9l5 3 5-2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="9" r="1.8" fill="currentColor"/><circle cx="17" cy="10" r="1.8" fill="currentColor"/>',accuse:'<path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0zM8 21h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'};
+const ICO_ON='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',ICO_OFF='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9l6 6M22 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const TABS=[['scene','Hiện trường'],['talk','Thẩm vấn'],['board','Bảng ghim'],['accuse','Buộc tội']];
 function render(){
-  const v=$('#view');
+  const v=$('#view');$('#mute').innerHTML=SND.on?ICO_ON:ICO_OFF;$('#mute').setAttribute('aria-label',SND.on?'Tắt âm thanh':'Bật âm thanh');
   if(!cur){
     $('#back').hidden=true;$('#watch').hidden=true;$('#restart').hidden=true;$('#tabs').hidden=true;
-    $('#tag').textContent='THƯ VIỆN HỒ SƠ';$('#ttl').textContent='Hồ sơ phá án';
-    v.innerHTML=lib();C=null;if(lastV!=='lib'){v.scrollTop=0;lastV='lib'}sheet=null;drawSheet();return;
+    $('#tag').textContent='HỒ SƠ PHÁ ÁN';$('#ttl').textContent='Nathan Cole';$('#tag').style.color='';
+    ambStop();v.innerHTML=mapView();C=null;if(lastV!=='lib'){v.scrollTop=0;lastV='lib'}sheet=null;drawSheet();return;
   }
   $('#back').hidden=false;$('#watch').hidden=false;$('#restart').hidden=false;$('#tabs').hidden=false;
-  $('#tag').textContent=`${ERA[C.era].n.toUpperCase()} · ${C.year}`;$('#tag').style.color=ERA[C.era].c;$('#ttl').textContent=C.title;
+  $('#tag').textContent=C.tag||`${ERA[C.era].n.toUpperCase()} · ${C.year}`;$('#tag').style.color=C.tag?'var(--warm)':ERA[C.era].c;$('#ttl').textContent=C.title;
   $('#now').textContent=fmt(S.t);
   const left=Math.max(0,C.end-S.t)/(C.end-C.start);
   $('#ring').setAttribute('stroke-dashoffset',String(106.8*(1-left)));
@@ -1458,18 +1853,22 @@ function render(){
   $('#tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>${n}${k==='board'&&nb?`<i>${nb}</i>`:''}</button>`).join('');
   if(S.tab==='board')requestAnimationFrame(strings);
   if(S.tab==='scene'){const on=$('#strip [aria-pressed=true]');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
-  if(typing){const el=$('#say'),txt=typing;typing=null;let i=0;el.textContent='';const iv=setInterval(()=>{if(!document.body.contains(el)){clearInterval(iv);return}i+=2;el.textContent=txt.slice(0,i);if(i>=txt.length)clearInterval(iv)},18)}
+  if(typing){const t=typing;typing=null;typeInto($('#say'),t,$('.vn .who'))}
+  TURN=0;if($('#vp')&&!TILT.raf)TILT.raf=requestAnimationFrame(tiltLoop);
+  if(S.sealed!==null&&!S.ended&&SND.on&&SND.ctx)ambStart();else if(S.ended||S.sealed===null)ambStop();
   if(S.ended&&!S.rec){S.rec=1;const st=stars();BEST[C.id]=Math.max(BEST[C.id]||0,st);store('phaan-best-v2',BEST)}
   save();
   if(S.sealed===null)sheet={kind:'intro'};else if(S.ended)sheet={kind:'end'};
   drawSheet();
 }
-function go(r){sheet=null;if(S.ended)return;if(r!==S.room){spend(5);S.room=r;if(!S.seen.includes(r))S.seen.push(r)}S.tab='scene';render()}
+function go(r){sheet=null;if(S.ended)return;if(r!==S.room){spend(5);sfx.step();S.room=r;if(!S.seen.includes(r))S.seen.push(r)}S.tab='scene';render()}
 function home(){cur=null;store('phaan-cur',null);render()}
 
 document.addEventListener('click',ev=>{
+  if(SUPPRESS){SUPPRESS=0;if(ev.target.closest('#vp')){ev.preventDefault();return}}
   const b=ev.target.closest('button,.rm,.hs,input');if(!b)return;
-  const d=b.dataset;
+  const d=b.dataset;if(SND.on){au();if(C&&S&&S.sealed!==null&&!S.ended)ambStart()}
+  if(b.id==='mute'){SND.on=!SND.on;try{localStorage.setItem('phaan-snd',SND.on?'1':'0')}catch(e){}if(!SND.on)ambStop();else{au();if(C&&S&&S.sealed!==null&&!S.ended)ambStart()}return render()}
   if(d.open){openCase(d.open);if(d.fresh&&S.ended){S=fresh()}return render()}
   if(d.era){eraF=d.era;return render()}
   if(d.jump){const el=$('#case-'+d.jump);if(!el){eraF='all';render()}const t=$('#case-'+d.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
@@ -1479,25 +1878,28 @@ document.addEventListener('click',ev=>{
   if(b.id==='openmap')return openSheet('map');
   if(d.close){sheet=null;return drawSheet()}
   if(d.tab){S.tab=d.tab;return render()}
-  if(d.seal!==undefined){S.sealed=d.seal==='1';if(S.sealed)spend(C.sealCost);sheet=null;toast(S.sealed?'Đã phong tỏa hiện trường.':'Bắt tay vào việc ngay.');return render()}
-  if(d.look){if(S.ended)return;spend(10);gain(d.look);toast('Vật chứng mới: '+C.clues[d.look].n);return render()}
-  if(d.sus){S.sus=d.sus;return render()}
-  if(d.ask){const t=C.suspects[S.sus].topics.find(x=>x.id===d.ask);spend(5);S.asked.push(S.sus+':'+t.id);S.say[S.sus]=t.id;typing=t.a;if(t.gives){gain(t.gives);setTimeout(()=>toast('Vật chứng mới: '+C.clues[t.gives].n),700)}return render()}
+  if(d.turn){const len=VIEWS[S.room].length;TURN=+d.turn;S.view[S.room]=((S.view[S.room]||0)+TURN+len)%len;sfx.whoosh();return render()}
+  if(d.hg){S.hg=1;const H=load('phaan-hg',{});H[C.id]=1;store('phaan-hg',H);sfx.chime();sheet={kind:'zoom',arg:'hg'};return render()}
+  if(d.maya){if(S.ended)return;spend(15);const h=C.hints.find(x=>(x.c&&!has(x.c))||(x.d&&!S.deds.includes(x.d))||(!x.c&&!x.d));sheet={kind:'maya',arg:h.t};return render()}
+  if(d.seal!==undefined){askTilt();if(C.tut&&!S.tut){S.tut=1;S.sealed=d.seal==='1';if(S.sealed)spend(C.sealCost);sheet={kind:'tut'};return render()}S.sealed=d.seal==='1';if(S.sealed)spend(C.sealCost);sheet=null;toast(S.sealed?'Đã phong tỏa hiện trường.':'Bắt tay vào việc ngay.');return render()}
+  if(d.look){if(S.ended)return;spend(10);gain(d.look);sfx.pick();if(C.fp){sheet={kind:'zoom',arg:d.look};return render()}toast('Vật chứng mới: '+C.clues[d.look].n);return render()}
+  if(d.sus){S.sus=d.sus;SAYO=null;return render()}
+  if(d.ask){SAYO=null;const t=C.suspects[S.sus].topics.find(x=>x.id===d.ask);spend(5);S.asked.push(S.sus+':'+t.id);S.say[S.sus]=t.id;typing=t.a;if(t.gives){gain(t.gives);setTimeout(()=>toast('Vật chứng mới: '+C.clues[t.gives].n),700)}return render()}
   if(d.present)return openSheet('present',d.present);
   if(d.use){const c=C.suspects[S.sus].claims.find(x=>x.id===sheet.arg);sheet=null;spend(10);
-    if(c.ref&&c.ref.includes(d.use)){S.ref.push(c.id);render();stamp('PHẢN BÁC!')}else{render();stamp('VÔ ÍCH',1);toast('Bằng chứng này không mâu thuẫn. Mất 10 phút.')}return}
-  if(d.pin){const i=S.sel.indexOf(d.pin);if(i>=0)S.sel.splice(i,1);else{if(S.sel.length===2)S.sel.shift();S.sel.push(d.pin)}return render()}
+    if(c.ref&&c.ref.includes(d.use)){S.ref.push(c.id);SAYO={k:S.sus,txt:c.rev,me:`Tôi đặt "${C.clues[d.use].n}" lên bàn. Giải thích chuyện này thế nào đây?`};typing=c.rev;render();stamp('PHẢN BÁC!');sfx.stamp();const w=$('.vn .who');if(w){w.classList.add('shock');setTimeout(()=>w.classList.remove('shock'),2600)}}else{render();stamp('VÔ ÍCH',1);sfx.wrong();toast('Bằng chứng này không mâu thuẫn. Mất 10 phút.')}return}
+  if(d.pin){sfx.pin();const i=S.sel.indexOf(d.pin);if(i>=0)S.sel.splice(i,1);else{if(S.sel.length===2)S.sel.shift();S.sel.push(d.pin)}return render()}
   if(b.id==='clr'){S.sel=[];return render()}
   if(b.id==='link'){const m=C.deds.find(x=>x.p.every(p=>S.sel.includes(p)));
     if(m&&S.deds.includes(m.id))toast('Hai tấm này đã được nối rồi.');
-    else if(m){S.deds.push(m.id);S.sel=[];render();stamp('KẾT NỐI!');return}
-    else{spend(5);toast('Chưa thấy liên hệ gì. Mất 5 phút.')}
+    else if(m){S.deds.push(m.id);S.sel=[];render();stamp('KẾT NỐI!');sfx.pin();return}
+    else{spend(5);sfx.wrong();toast('Chưa thấy liên hệ gì. Mất 5 phút.')}
     S.sel=[];return render()}
   if(b.name==='as'){A.s=b.value;return render()}
   if(b.name==='am'){A.m=b.value;return render()}
   if(b.name==='ae'){if(b.checked){if(A.e.length>=3){b.checked=false;toast('Tối đa 3 bằng chứng.');return}A.e.push(b.value)}else A.e=A.e.filter(x=>x!==b.value);return render()}
   if(b.id==='go')return openSheet('confirm');
-  if(b.id==='final'){sheet=null;S.acc=A.s;
+  if(b.id==='final'){sheet=null;S.acc=A.s;S.accM=A.m;S.accE=A.e.slice();sfx.stamp();
     if(A.s!==C.culprit)S.ended='oan';else{const k=A.e.filter(x=>C.key.includes(x)).length;S.ended=A.m===C.motive&&k>=C.need?'win':'weak'}
     return render()}
   if(b.id==='again'||b.id==='restart'){
@@ -1506,6 +1908,11 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('keydown',ev=>{const g=ev.target.closest&&ev.target.closest('.hs,.rm');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 $('#ov').addEventListener('click',ev=>{if(ev.target.id==='ov'&&sheet&&['map','present','confirm'].includes(sheet.kind)){sheet=null;drawSheet()}});
+let SW=null;
+document.addEventListener('pointerdown',ev=>{const vp=ev.target.closest('#vp');SW=vp?{x:ev.clientX,y:ev.clientY}:null});
+document.addEventListener('pointerup',ev=>{if(!SW)return;const dx=ev.clientX-SW.x,dy=ev.clientY-SW.y;SW=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3&&C&&C.fp&&VIEWS[S.room].length>1){SUPPRESS=1;setTimeout(()=>SUPPRESS=0,350);const len=VIEWS[S.room].length;TURN=dx<0?1:-1;S.view[S.room]=((S.view[S.room]||0)+TURN+len)%len;sfx.whoosh();render()}});
+document.addEventListener('pointermove',ev=>{if(ev.pointerType!=='mouse')return;const vp=ev.target.closest('#vp');if(!vp){TILT.tx=0;TILT.ty=0;return}const r=vp.getBoundingClientRect();TILT.tx=((ev.clientX-r.left)/r.width-.5)*2;TILT.ty=((ev.clientY-r.top)/r.height-.5)*2});
+document.addEventListener('pointermove',ev=>{const l=ev.target.closest('#lens');if(!l)return;const r=l.getBoundingClientRect();l.style.setProperty('--x',(ev.clientX-r.left)+'px');l.style.setProperty('--y',(ev.clientY-r.top)+'px')});
 const ro=new ResizeObserver(()=>{if(C&&S.tab==='board')strings()});ro.observe($('#view'));
 const saved=load('phaan-cur',null);if(saved&&CASES.some(c=>c.id===saved))openCase(saved);
 render();
